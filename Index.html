@@ -1,0 +1,2057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMART-CPAP-ESP32.pdsprj - Proteus 8 Professional - Schematic Capture</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #d4d0c8;
+      color: #111;
+    }
+
+    .app { display: flex; flex-direction: column; height: 100vh; width: 100vw; }
+
+    /* Classic Proteus 8 Professional Window Chrome */
+    .titlebar {
+      background: #ffffff;
+      border-bottom: 1px solid #b8b8b8;
+      padding: 4px 10px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .titlebar-left { display: flex; align-items: center; gap: 8px; font-weight: 600; color: #222; }
+    .proteus-icon {
+      width: 16px; height: 16px; background: #1e40af; color: #fff;
+      font-size: 10px; font-weight: 800; display: inline-flex;
+      align-items: center; justify-content: center; border-radius: 2px;
+    }
+    .menubar {
+      background: #f3f3f3;
+      border-bottom: 1px solid #c6c6c6;
+      padding: 2px 8px;
+      font-size: 12px;
+      display: flex;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .menubar span { padding: 2px 4px; cursor: default; }
+    .menubar span:hover { background: #d9e8fb; }
+
+    .toolbar {
+      background: linear-gradient(to bottom, #f9f9f9, #e6e6e6);
+      border-bottom: 1px solid #b0b0b0;
+      padding: 4px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      font-size: 11.5px;
+      flex-shrink: 0;
+    }
+    .tb-sep { width: 1px; height: 20px; background: #bdbdbd; margin: 0 2px; flex-shrink: 0; }
+    .tb-btn {
+      background: #f5f5f5;
+      border: 1px solid #b5b5b5;
+      border-radius: 2px;
+      padding: 3px 8px;
+      font-size: 11.2px;
+      cursor: pointer;
+      color: #111;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tb-btn:hover { background: #e1effe; border-color: #3b82f6; }
+    .tb-btn.active { background: #cce4ff; border-color: #1d4ed8; font-weight: 600; }
+    .tb-btn.green-active { background: #dcfce7; border-color: #16a34a; color: #166534; font-weight: 700; }
+    .tb-btn.warn-active { background: #fef3c7; border-color: #d97706; color: #92400e; font-weight: 700; }
+    .tb-btn.danger-active { background: #fee2e2; border-color: #dc2626; color: #991b1b; font-weight: 700; }
+    .tb-range { width: 60px; accent-color: #1d4ed8; cursor: pointer; flex-shrink: 0; }
+
+    .tabstrip {
+      background: #e9e9e9;
+      border-bottom: 1px solid #b0b0b0;
+      padding: 3px 8px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.2px;
+      flex-shrink: 0;
+    }
+    .tab-active {
+      background: #ffffff;
+      border: 1px solid #a0a0a0;
+      border-bottom: 1px solid #ffffff;
+      padding: 3px 12px;
+      margin-bottom: -1px;
+      font-weight: 600;
+    }
+
+    /* Main Proteus Workspace */
+    .workspace {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      position: relative;
+    }
+    .left-tools {
+      width: 30px;
+      background: #ececec;
+      border-right: 1px solid #b0b0b0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 6px;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .lt-icon {
+      width: 22px; height: 22px;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid transparent;
+      border-radius: 2px;
+      cursor: pointer;
+      color: #333;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .lt-icon.active, .lt-icon:hover { background: #d4e6fc; border-color: #4f86c6; }
+
+    /* Left Devices Panel */
+    .devices-panel {
+      width: 196px;
+      background: #f4f4f4;
+      border-right: 1px solid #a8a8a8;
+      display: flex;
+      flex-direction: column;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+    .preview-box {
+      height: 76px;
+      margin: 6px;
+      background: #f5f3e6;
+      border: 1px solid #888;
+      overflow: hidden;
+    }
+    .preview-box svg { width: 100%; height: 100%; }
+    .devices-header {
+      background: #e2e2e2;
+      border-top: 1px solid #b5b5b5;
+      border-bottom: 1px solid #b5b5b5;
+      padding: 3px 6px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 700;
+      font-size: 10.5px;
+    }
+    .pl-btn {
+      background: #1d4ed8; color: #fff; font-weight: 700;
+      font-size: 10px; padding: 1px 4px; border-radius: 2px;
+    }
+    .device-list {
+      flex: 1;
+      overflow-y: auto;
+      background: #ffffff;
+      margin: 4px;
+      border: 1px solid #a0a0a0;
+    }
+    .device-item {
+      padding: 3px 6px;
+      cursor: pointer;
+      font-size: 10.5px;
+      border-bottom: 1px solid #f2f2f2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .device-item:hover { background: #e8f1fc; }
+    .device-item.selected { background: #0078d7; color: #fff; }
+    .dev-tag { font-family: Consolas, monospace; font-size: 9.5px; opacity: 0.75; }
+
+    /* Proteus Beige Grid Canvas */
+    .canvas-area {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background-color: #f4f2e6;
+      background-image:
+        linear-gradient(to right, rgba(160, 155, 130, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(160, 155, 130, 0.22) 1px, transparent 1px),
+        linear-gradient(to right, rgba(140, 135, 110, 0.34) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(140, 135, 110, 0.34) 1px, transparent 1px);
+      background-size: 12px 12px, 12px 12px, 60px 60px, 60px 60px;
+      cursor: grab;
+    }
+    .canvas-area.panning { cursor: grabbing; }
+    #stageSvg { width: 100%; height: 100%; display: block; }
+
+    /* Zoom Controls */
+    .zoom-hud {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      display: flex;
+      gap: 3px;
+      background: #ececec;
+      border: 1px solid #999;
+      padding: 3px;
+      box-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+      z-index: 20;
+    }
+
+    /* Right Dockable OLED Panel (Proteus Inspector Style) */
+    .oled-dock {
+      width: 286px;
+      background: #ececec;
+      border-left: 1px solid #a8a8a8;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .oled-dock.hidden { display: none; }
+    .dock-title {
+      background: linear-gradient(to right, #0a246a, #3a6ea5);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .oled-dock-inner {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .oled-bezel {
+      background: #0a0f18;
+      border: 2px inset #777;
+      padding: 8px;
+      border-radius: 4px;
+    }
+    #oledDockCanvas {
+      width: 256px;
+      height: 128px;
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      background: #020617;
+    }
+    .dock-note {
+      font-size: 10.5px;
+      color: #333;
+      line-height: 1.4;
+      background: #fff;
+      border: 1px solid #bbb;
+      padding: 7px 8px;
+      width: 100%;
+    }
+
+    /* Collapsible Proteus Virtual Terminal / Serial Monitor */
+    .serial-panel {
+      height: 146px;
+      background: #000;
+      border-top: 2px solid #888;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .serial-panel.collapsed { height: 24px; }
+    .serial-hdr {
+      height: 24px;
+      background: linear-gradient(to right, #0a246a, #3a6ea5);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .serial-hdr-left { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .serial-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 5px 10px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 11px;
+      line-height: 1.45;
+      color: #d1d5db;
+      user-select: text;
+    }
+    .serial-panel.collapsed .serial-body { display: none; }
+    .ser-line { white-space: pre; }
+    .ser-ok { color: #4ade80; }
+    .ser-warn { color: #fbbf24; }
+    .ser-err { color: #f87171; font-weight: 700; }
+    .ser-sys { color: #38bdf8; font-weight: 700; }
+
+    /* Floating Windows (Plotter & CSV — CLOSED by default) */
+    .floating-win {
+      position: fixed;
+      background: #d4d0c8;
+      border: 2px outset #fff;
+      box-shadow: 3px 3px 12px rgba(0,0,0,0.35);
+      z-index: 200;
+      display: none;
+      flex-direction: column;
+    }
+    .floating-win.open { display: flex; }
+    .fw-title {
+      background: linear-gradient(to right, #0a246a, #3a6ea5);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: move;
+    }
+    .fw-close {
+      background: #d4d0c8; color: #000; border: 1px outset #fff;
+      width: 16px; height: 16px; font-size: 10px; line-height: 12px;
+      text-align: center; cursor: pointer; font-weight: 700;
+    }
+    #plotCanvas { width: 560px; height: 260px; background: #07110b; display: block; }
+    .plot-legend {
+      background: #101820; color: #d1d5db; font-family: Consolas, monospace;
+      font-size: 10px; padding: 4px 8px; display: flex; gap: 10px; flex-wrap: wrap;
+    }
+    #csvBody {
+      width: 560px; height: 170px; background: #000; color: #4ade80;
+      font-family: Consolas, monospace; font-size: 10.2px; padding: 6px 8px;
+      overflow-y: auto; white-space: pre; user-select: text;
+    }
+    .csv-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 4px 8px; background: #e5e5e5; border-top: 1px solid #aaa; font-size: 11px;
+    }
+
+    /* Net Hover Tooltip */
+    #netTooltip {
+      position: fixed;
+      pointer-events: none;
+      background: #ffffe1;
+      border: 1px solid #333;
+      box-shadow: 2px 2px 5px rgba(0,0,0,0.25);
+      padding: 3px 7px;
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #111;
+      display: none;
+      z-index: 999;
+    }
+
+    /* Bottom Proteus Transport & Status Bar */
+    .statusbar {
+      height: 28px;
+      background: #ececec;
+      border-top: 1px solid #a8a8a8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      font-size: 11.2px;
+      flex-shrink: 0;
+    }
+    .transport { display: flex; align-items: center; gap: 4px; }
+    .t-btn {
+      width: 26px; height: 20px;
+      background: #f4f4f4; border: 1px solid #999; border-radius: 2px;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11.5px; color: #1e3a8a;
+    }
+    .t-btn:hover { background: #dbeafe; border-color: #2563eb; }
+    .t-btn.active { background: #bfdbfe; border-color: #1d4ed8; }
+    .status-coords { font-family: Consolas, monospace; min-width: 145px; text-align: right; }
+
+    /* Interactive SVG States */
+    .comp-group { cursor: grab; }
+    .comp-group.dragging { cursor: grabbing; }
+    .comp-group.locate-flash > .pcb-outline {
+      stroke: #2563eb !important;
+      stroke-width: 3.5 !important;
+      filter: drop-shadow(0 0 8px #3b82f6);
+    }
+    .wire-group { cursor: pointer; }
+    .wire-group.net-hl .wire-core { stroke-width: 4.5 !important; filter: drop-shadow(0 0 4px #2563eb); }
+    .wire-group.net-dim { opacity: 0.22; }
+    .pin-hit { cursor: crosshair; }
+    .pin-hit.net-hl { stroke: #2563eb !important; stroke-width: 2.5 !important; }
+    .interactive-ctrl { cursor: pointer; }
+    .knob-ctrl { cursor: ns-resize; }
+  </style>
+</head>
+<body>
+<div class="app">
+  <!-- Classic Proteus 8 Titlebar -->
+  <div class="titlebar">
+    <div class="titlebar-left">
+      <span class="proteus-icon">P8</span>
+      <span>SMART-CPAP-ESP32.pdsprj - Proteus 8 Professional - Schematic Capture</span>
+    </div>
+    <div style="font-size:11px; color:#555;">Orthogonal Bus Routing &bull; 38-Pin ESP32 DevKitC &bull; 100 Hz CPAP Physics</div>
+  </div>
+
+  <!-- Proteus Menu Bar -->
+  <div class="menubar">
+    <span>File</span><span>Edit</span><span>View</span><span>Tool</span><span>Design</span>
+    <span>Graph</span><span>Debug</span><span>Library</span><span>Template</span><span>System</span><span>Help</span>
+  </div>
+
+  <!-- Proteus Toolbar -->
+  <div class="toolbar">
+    <button class="tb-btn green-active" id="btnAutoMode" onclick="toggleAutoMode()">Mode: AUTO-CPAP</button>
+    <button class="tb-btn" id="btnAutoDemo" onclick="toggleAutoDemo()">&#9654; Auto-Demo</button>
+    <div class="tb-sep"></div>
+    <button class="tb-btn active" id="scNormal" onclick="setScenario('normal')">Normal</button>
+    <button class="tb-btn" id="scHypoxia" onclick="setScenario('hypoxia')">Low SpO₂</button>
+    <button class="tb-btn" id="scHypopnea" onclick="setScenario('hypopnea')">Hypopnea</button>
+    <button class="tb-btn" id="scApnea" onclick="setScenario('apnea')">Apnea</button>
+    <button class="tb-btn" id="scSlip" onclick="setScenario('slip')">Mask Slip</button>
+    <button class="tb-btn" id="scDisconnect" onclick="setScenario('disconnect')">Disconnect</button>
+    <button class="tb-btn" id="scOverP" onclick="setScenario('overpressure')">Over-P</button>
+    <div class="tb-sep"></div>
+    <button class="tb-btn active" id="btnSound">&#128266; Sound: ON</button>
+    <input type="range" id="volSlider" class="tb-range" min="0" max="100" value="55" />
+    <div class="tb-sep"></div>
+    <button class="tb-btn active" id="btnDockOled">OLED Inspector</button>
+    <button class="tb-btn active" id="btnToggleSerial">Virtual Terminal</button>
+    <button class="tb-btn" id="btnTogglePlot">Waveform Plotter</button>
+    <button class="tb-btn" id="btnToggleCsv">CSV Logger</button>
+  </div>
+
+  <!-- Tab Strip -->
+  <div class="tabstrip">
+    <div class="tab-active">Schematic Capture &times;</div>
+    <div style="font-size:10.5px; color:#444; padding-bottom:2px;">ROOT - Root sheet 1 &bull; Drag parts, scroll to zoom, hover any wire/pin to highlight net</div>
+  </div>
+
+  <!-- Main Workspace -->
+  <div class="workspace">
+    <!-- Left Vertical Tools -->
+    <div class="left-tools">
+      <div class="lt-icon active" title="Selection Mode">&#9654;</div>
+      <div class="lt-icon" title="Component Mode">IC</div>
+      <div class="lt-icon" title="Bus Mode">BUS</div>
+      <div class="lt-icon" title="Wire Label Mode">LBL</div>
+      <div class="lt-icon" title="Terminals Mode">&#8869;</div>
+      <div class="lt-icon" title="Oscilloscope">&#8767;</div>
+      <div class="lt-icon" title="Probes">V</div>
+    </div>
+
+    <!-- Left Devices Panel -->
+    <div class="devices-panel">
+      <div class="preview-box">
+        <svg viewBox="0 0 180 74">
+          <rect x="4" y="4" width="172" height="66" fill="none" stroke="#3048b8" stroke-width="1"/>
+          <rect x="10" y="9" width="52" height="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="0.7"/>
+          <rect x="70" y="9" width="98" height="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="0.7"/>
+          <rect x="64" y="34" width="30" height="32" fill="#1e293b" stroke="#475569" stroke-width="0.8"/>
+          <rect x="12" y="34" width="42" height="30" fill="#fef3c7" stroke="#92400e" stroke-width="0.7"/>
+          <rect x="106" y="34" width="60" height="30" fill="#dbeafe" stroke="#1e40af" stroke-width="0.7"/>
+          <line x1="8" y1="26" x2="172" y2="26" stroke="#f97316" stroke-width="1"/>
+          <line x1="8" y1="67" x2="172" y2="67" stroke="#111" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="devices-header">
+        <span class="pl-btn">P</span>
+        <span class="pl-btn">L</span>
+        <span>DEVICES (<span id="partCountBadge">33</span>)</span>
+      </div>
+      <div class="device-list" id="partsList"></div>
+    </div>
+
+    <!-- Center Proteus Schematic Canvas -->
+    <div class="canvas-area" id="workbench">
+      <svg id="stageSvg" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="dropShadow" x="-10%" y="-10%" width="125%" height="125%">
+            <feDropShadow dx="1.5" dy="2.5" stdDeviation="2" flood-color="#1e293b" flood-opacity="0.22"/>
+          </filter>
+          <filter id="glowGreen" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="4" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="glowRed" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="4" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <linearGradient id="metalShield" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#e2e8f0"/><stop offset="50%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#94a3b8"/>
+          </linearGradient>
+          <linearGradient id="usbMetal" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f1f5f9"/><stop offset="100%" stop-color="#64748b"/>
+          </linearGradient>
+          <linearGradient id="goldPin" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fef08a"/><stop offset="60%" stop-color="#eab308"/><stop offset="100%" stop-color="#a16207"/>
+          </linearGradient>
+          <linearGradient id="pcbBlack" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#272d36"/><stop offset="100%" stop-color="#11161d"/>
+          </linearGradient>
+          <linearGradient id="pcbBlue" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1e40af"/><stop offset="100%" stop-color="#172554"/>
+          </linearGradient>
+          <linearGradient id="pcbGreen" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#166534"/><stop offset="100%" stop-color="#14532d"/>
+          </linearGradient>
+          <linearGradient id="pcbRed" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#991b1b"/><stop offset="100%" stop-color="#450a0a"/>
+          </linearGradient>
+          <linearGradient id="resBody" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fde68a"/><stop offset="50%" stop-color="#d6b272"/><stop offset="100%" stop-color="#a88446"/>
+          </linearGradient>
+          <radialGradient id="knobGrad" cx="35%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#475569"/><stop offset="70%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0f172a"/>
+          </radialGradient>
+          <radialGradient id="blowerBody" cx="40%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#475569"/><stop offset="65%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0f172a"/>
+          </radialGradient>
+          <linearGradient id="airTubeGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e0f2fe"/><stop offset="50%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#0284c7"/>
+          </linearGradient>
+          <radialGradient id="lungGradHealthy" cx="40%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#fda4af"/><stop offset="65%" stop-color="#f43f5e"/><stop offset="100%" stop-color="#9f1239"/>
+          </radialGradient>
+          <radialGradient id="lungGradHypoxic" cx="40%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#c4b5fd"/><stop offset="65%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#4c1d95"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Pan/Zoom Viewport Root -->
+        <g id="viewport">
+          <!-- Proteus Blue Root Sheet Border -->
+          <rect x="10" y="10" width="1820" height="1040" fill="none" stroke="#3048b8" stroke-width="2"/>
+          <!-- Clean Horizontal Power & Ground Bus Rails -->
+          <g id="layerBusRails"></g>
+          <g id="layerAirTubes"></g>
+          <g id="layerWires"></g>
+          <g id="layerComponents"></g>
+          <g id="layerPins"></g>
+        </g>
+      </svg>
+
+      <!-- Zoom Controls -->
+      <div class="zoom-hud">
+        <button class="tb-btn" onclick="zoomBy(1.18)" title="Zoom In">+</button>
+        <button class="tb-btn" onclick="zoomBy(0.85)" title="Zoom Out">&minus;</button>
+        <button class="tb-btn" onclick="fitToScreen()" title="Fit Schematic to Window">Fit</button>
+      </div>
+    </div>
+
+    <!-- Right Dockable Enlarged 128x64 OLED Inspector -->
+    <div class="oled-dock" id="oledDock">
+      <div class="dock-title">
+        <span>OLED1: SSD1306 (128&times;64)</span>
+        <span>I2C 0x3C</span>
+      </div>
+      <div class="oled-dock-inner">
+        <div class="oled-bezel">
+          <canvas id="oledDockCanvas" width="128" height="64"></canvas>
+        </div>
+        <div class="dock-note">
+          <strong>Interactive Controls:</strong><br/>
+          &bull; Drag or scroll <strong>P_SET</strong> / <strong>SpO₂</strong> rotary knobs directly on the schematic.<br/>
+          &bull; Click <strong>SW1</strong> (Auto/Manual) or <strong>SW2</strong> (Mute).<br/>
+          &bull; Hover any wire or pin to highlight its entire net.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Collapsible Proteus Virtual Terminal (115200 baud) -->
+  <div class="serial-panel" id="serialPanel">
+    <div class="serial-hdr">
+      <div class="serial-hdr-left" onclick="toggleSerialCollapse()">
+        <span id="serChevron">&#9662;</span>
+        <span>Virtual Terminal (Serial Monitor — 115200 baud)</span>
+      </div>
+      <div style="display:flex; gap:5px; align-items:center;">
+        <button class="tb-btn active" id="btnAutoScroll" onclick="toggleAutoScroll()" style="padding:1px 6px; font-size:10.5px;">Autoscroll: ON</button>
+        <button class="tb-btn" onclick="clearSerial()" style="padding:1px 6px; font-size:10.5px;">Clear</button>
+      </div>
+    </div>
+    <div class="serial-body" id="serialBody"></div>
+  </div>
+
+  <!-- Classic Proteus Bottom Transport & Status Bar -->
+  <div class="statusbar">
+    <div class="transport">
+      <button class="t-btn active" id="btnPlay" title="Run Simulation">&#9654;</button>
+      <button class="t-btn" id="btnStep" title="Step 100 ms">&#9197;</button>
+      <button class="t-btn" id="btnPause" title="Pause">&#9208;</button>
+      <button class="t-btn" id="btnStop" title="Stop &amp; Reset">&#9209;</button>
+    </div>
+    <div id="simStatusTxt" style="font-weight:700; color:#15803d;">ANIMATING: 00:00:00.000</div>
+    <div class="status-coords" id="coordsTxt">x: +0.0 &nbsp; y: +0.0</div>
+  </div>
+</div>
+
+<!-- Floating Waveform Plotter (CLOSED by default) -->
+<div class="floating-win" id="winPlot" style="right:300px; bottom:185px;">
+  <div class="fw-title" id="dragPlot">
+    <span>Digital Oscilloscope / Waveform Plotter</span>
+    <span class="fw-close" onclick="toggleWin('winPlot','btnTogglePlot')">&times;</span>
+  </div>
+  <canvas id="plotCanvas" width="560" height="260"></canvas>
+  <div class="plot-legend">
+    <span style="color:#94a3b8;">-- P_set</span>
+    <span style="color:#38bdf8;">&#9644; P_mask</span>
+    <span style="color:#4ade80;">&#9644; Q_patient</span>
+    <span style="color:#2dd4bf;">&#9644; SpO₂ %</span>
+    <span style="color:#fbbf24;">&#9644; Q_leak</span>
+    <span style="color:#ef4444;">&#9632; Alarm</span>
+  </div>
+</div>
+
+<!-- Floating CSV Logger (CLOSED by default) -->
+<div class="floating-win" id="winCsv" style="left:235px; bottom:185px;">
+  <div class="fw-title" id="dragCsv">
+    <span>MicroSD CSV Data Logger</span>
+    <span class="fw-close" onclick="toggleWin('winCsv','btnToggleCsv')">&times;</span>
+  </div>
+  <div id="csvBody"></div>
+  <div class="csv-bar">
+    <span id="csvCountTxt">Rows: 0</span>
+    <div style="display:flex; gap:6px;">
+      <button class="tb-btn" onclick="clearCSV()">Clear</button>
+      <button class="tb-btn active" onclick="downloadCSV()">Export .CSV</button>
+    </div>
+  </div>
+</div>
+
+<!-- Net Hover Badge -->
+<div id="netTooltip"></div>
+
+<script>
+// ============================================================================
+// 1. SINGLE-SOURCE PIN REGISTRY & PROPERLY ALIGNED SCHEMATIC GRID
+// ============================================================================
+const SVG_NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs = {}, parent = null) {
+  const n = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+const ESP32_LEFT_ORDER = [
+  ['3V3','3V3'], ['EN','EN'], ['VP','VP'], ['VN','VN'], ['G34','34'],
+  ['G35','35'], ['G32','32'], ['G33','33'], ['G25','25'], ['G26','26'],
+  ['G27','27'], ['G14','14'], ['G12','12'], ['GND_L','GND'], ['G13','13'],
+  ['D2','D2'], ['D3','D3'], ['CMD','CMD'], ['5V','5V']
+];
+const ESP32_RIGHT_ORDER = [
+  ['GND_R1','GND'], ['G23','23'], ['G22','22'], ['TX0','TX0'], ['RX0','RX0'],
+  ['G21','21'], ['GND_R2','GND'], ['G19','19'], ['G18','18'], ['G5','5'],
+  ['G17','17'], ['G16','16'], ['G4','4'], ['G0','0'], ['G2','2'],
+  ['G15','15'], ['D1','D1'], ['D0','D0'], ['CLK','CLK']
+];
+
+function makeEsp32Pins() {
+  const pins = {};
+  ESP32_LEFT_ORDER.forEach(([id, lbl], i) => { pins[id] = { dx: 12, dy: 94 + i * 21, label: lbl }; });
+  ESP32_RIGHT_ORDER.forEach(([id, lbl], i) => { pins[id] = { dx: 238, dy: 94 + i * 21, label: lbl }; });
+  return pins;
+}
+
+// Clean Horizontal Power Bus Y-Coordinates (Straight Manhattan Bus Rails!)
+const BUS_Y = {
+  V24:    30,
+  GND_HI: 222,
+  V5:     240,
+  V33:    432,
+  GND_LO: 1024
+};
+
+const COMPONENTS = {
+  // === ROW 1: POWER & PNEUMATIC PLANT (Top-Aligned y=46..210) ===
+  dc_jack: {
+    id: 'dc_jack', name: '24V DC Jack', tag: 'J1',
+    x: 48, y: 68, w: 96, h: 92,
+    pins: { V24: { dx: 88, dy: 28, label: '+24V' }, GND: { dx: 88, dy: 66, label: 'GND' } }
+  },
+  lm2596: {
+    id: 'lm2596', name: 'LM2596 Buck 5V', tag: 'U2',
+    x: 185, y: 58, w: 160, h: 110,
+    pins: {
+      IN_P:  { dx: 12,  dy: 28, label: 'IN+' },
+      IN_N:  { dx: 12,  dy: 84, label: 'IN-' },
+      OUT_P: { dx: 148, dy: 28, label: 'OUT+' },
+      OUT_N: { dx: 148, dy: 84, label: 'OUT-' }
+    }
+  },
+  ams1117: {
+    id: 'ams1117', name: 'AMS1117 3.3V', tag: 'U3',
+    x: 385, y: 68, w: 104, h: 92,
+    pins: {
+      VIN:  { dx: 12, dy: 24, label: 'VIN' },
+      GND:  { dx: 12, dy: 68, label: 'GND' },
+      VOUT: { dx: 92, dy: 46, label: '3.3V' }
+    }
+  },
+  bldc_drv: {
+    id: 'bldc_drv', name: 'BLDC Driver', tag: 'DRV1',
+    x: 525, y: 52, w: 160, h: 128,
+    pins: {
+      VM:  { dx: 14,  dy: 28,  label: 'VM' },
+      GND: { dx: 14,  dy: 64,  label: 'GND' },
+      PWM: { dx: 14,  dy: 100, label: 'PWM' },
+      U:   { dx: 146, dy: 34,  label: 'U' },
+      V:   { dx: 146, dy: 64,  label: 'V' },
+      W:   { dx: 146, dy: 94,  label: 'W' }
+    }
+  },
+  blower: {
+    id: 'blower', name: '24V CPAP Blower', tag: 'BLW',
+    x: 740, y: 44, w: 175, h: 154,
+    pins: {
+      U:   { dx: 10,  dy: 42,  label: 'U' },
+      V:   { dx: 10,  dy: 72,  label: 'V' },
+      W:   { dx: 10,  dy: 102, label: 'W' },
+      OUT: { dx: 168, dy: 72,  label: 'OUT', air: true }
+    }
+  },
+  venturi: {
+    id: 'venturi', name: 'Venturi Tube', tag: 'VENT',
+    x: 975, y: 64, w: 175, h: 110,
+    pins: {
+      IN:  { dx: 6,   dy: 50,  label: 'IN',  air: true },
+      OUT: { dx: 169, dy: 50,  label: 'OUT', air: true },
+      T1:  { dx: 54,  dy: 102, label: 'T1',  air: true },
+      T2:  { dx: 118, dy: 102, label: 'T2',  air: true }
+    }
+  },
+  mask: {
+    id: 'mask', name: 'CPAP Face Mask', tag: 'MASK',
+    x: 1215, y: 46, w: 175, h: 148,
+    pins: {
+      IN:  { dx: 8,   dy: 68,  label: 'IN',  air: true },
+      OUT: { dx: 167, dy: 68,  label: 'OUT', air: true },
+      TAP: { dx: 88,  dy: 140, label: 'TAP', air: true }
+    }
+  },
+  lungs: {
+    id: 'lungs', name: 'Patient Lungs', tag: 'LUNG',
+    x: 1470, y: 38, w: 245, h: 176,
+    pins: { IN: { dx: 10, dy: 76, label: 'IN', air: true } }
+  },
+
+  // === ROW 2: CONTROLS & SENSORS (Aligned y=276..402) ===
+  pot_pset: {
+    id: 'pot_pset', name: 'P_SET Pot 10k', tag: 'RV1',
+    x: 56, y: 278, w: 104, h: 122,
+    pins: { P1: { dx: 24, dy: 114, label: '1' }, P2: { dx: 52, dy: 114, label: '2' }, P3: { dx: 80, dy: 114, label: '3' } }
+  },
+  pot_spo2: {
+    id: 'pot_spo2', name: 'SpO2 Pot 10k', tag: 'RV2',
+    x: 184, y: 278, w: 104, h: 122,
+    pins: { P1: { dx: 24, dy: 114, label: '1' }, P2: { dx: 52, dy: 114, label: '2' }, P3: { dx: 80, dy: 114, label: '3' } }
+  },
+  sw_auto: {
+    id: 'sw_auto', name: 'Auto/Man Switch', tag: 'SW1',
+    x: 314, y: 294, w: 86, h: 104,
+    pins: { P1: { dx: 26, dy: 96, label: '1' }, P2: { dx: 60, dy: 96, label: '2' } }
+  },
+  sw_mute: {
+    id: 'sw_mute', name: 'Mute Button', tag: 'SW2',
+    x: 422, y: 294, w: 86, h: 104,
+    pins: { P1: { dx: 26, dy: 96, label: '1' }, P2: { dx: 60, dy: 96, label: '2' } }
+  },
+  mpxv7002: {
+    id: 'mpxv7002', name: 'MPXV7002DP', tag: 'U4',
+    x: 975, y: 280, w: 165, h: 116,
+    pins: {
+      P1: { dx: 54, dy: 8, label: 'P1', air: true }, P2: { dx: 112, dy: 8, label: 'P2', air: true },
+      L1_NC: { dx: 24, dy: 108, label: '1' }, P2_VS: { dx: 42, dy: 108, label: '2' },
+      P3_GND: { dx: 60, dy: 108, label: '3' }, P4_VOUT: { dx: 78, dy: 108, label: '4' },
+      L5_NC: { dx: 96, dy: 108, label: '5' }, L6_NC: { dx: 114, dy: 108, label: '6' },
+      L7_NC: { dx: 132, dy: 108, label: '7' }, L8_NC: { dx: 150, dy: 108, label: '8' }
+    }
+  },
+  mpxv5004: {
+    id: 'mpxv5004', name: 'MPXV5004DP', tag: 'U5',
+    x: 1215, y: 280, w: 165, h: 116,
+    pins: {
+      P1: { dx: 88, dy: 8, label: 'P1', air: true }, P2: { dx: 126, dy: 8, label: 'P2', air: true },
+      L1_NC: { dx: 24, dy: 108, label: '1' }, P2_VS: { dx: 42, dy: 108, label: '2' },
+      P3_GND: { dx: 60, dy: 108, label: '3' }, P4_VOUT: { dx: 78, dy: 108, label: '4' },
+      L5_NC: { dx: 96, dy: 108, label: '5' }, L6_NC: { dx: 114, dy: 108, label: '6' },
+      L7_NC: { dx: 132, dy: 108, label: '7' }, L8_NC: { dx: 150, dy: 108, label: '8' }
+    }
+  },
+  max30102: {
+    id: 'max30102', name: 'MAX30102 SpO2', tag: 'U6',
+    x: 1470, y: 274, w: 235, h: 126,
+    pins: {
+      VIN: { dx: 12, dy: 24, label: 'VIN' }, GND: { dx: 12, dy: 40, label: 'GND' },
+      SDA: { dx: 12, dy: 56, label: 'SDA' }, SCL: { dx: 12, dy: 72, label: 'SCL' },
+      INT: { dx: 12, dy: 88, label: 'INT' }, IRD: { dx: 12, dy: 104, label: 'IRD' },
+      RD:  { dx: 12, dy: 120, label: 'RD' }
+    }
+  },
+
+  // === ROW 3 LEFT: ALIGNED DIVIDERS, PWM RESISTORS & 100nF CAPS ===
+  c1: {
+    id: 'c1', name: 'C1 100nF (5V)', tag: '104',
+    x: 68, y: 486, w: 58, h: 52,
+    pins: { P1: { dx: 16, dy: 46, label: '1' }, P2: { dx: 42, dy: 46, label: '2' } }
+  },
+  c2: {
+    id: 'c2', name: 'C2 100nF (3.3V)', tag: '104',
+    x: 158, y: 486, w: 58, h: 52,
+    pins: { P1: { dx: 16, dy: 46, label: '1' }, P2: { dx: 42, dy: 46, label: '2' } }
+  },
+  r1: {
+    id: 'r1', name: 'R1 10kΩ (MPXV5004)', tag: '10k', bands: ['#78350f','#0f172a','#f97316','#eab308'],
+    x: 68, y: 588, w: 86, h: 32,
+    pins: { A: { dx: 6, dy: 16, label: 'A' }, B: { dx: 80, dy: 16, label: 'B' } }
+  },
+  r2: {
+    id: 'r2', name: 'R2 15kΩ (MPXV5004)', tag: '15k', bands: ['#78350f','#16a34a','#f97316','#eab308'],
+    x: 204, y: 588, w: 86, h: 32,
+    pins: { A: { dx: 6, dy: 16, label: 'A' }, B: { dx: 80, dy: 16, label: 'B' } }
+  },
+  r3: {
+    id: 'r3', name: 'R3 10kΩ (MPXV7002)', tag: '10k', bands: ['#78350f','#0f172a','#f97316','#eab308'],
+    x: 68, y: 676, w: 86, h: 32,
+    pins: { A: { dx: 6, dy: 16, label: 'A' }, B: { dx: 80, dy: 16, label: 'B' } }
+  },
+  r4: {
+    id: 'r4', name: 'R4 15kΩ (MPXV7002)', tag: '15k', bands: ['#78350f','#16a34a','#f97316','#eab308'],
+    x: 204, y: 676, w: 86, h: 32,
+    pins: { A: { dx: 6, dy: 16, label: 'A' }, B: { dx: 80, dy: 16, label: 'B' } }
+  },
+  r5: {
+    id: 'r5', name: 'R5 220Ω (PWM)', tag: '220R', bands: ['#dc2626','#dc2626','#78350f','#eab308'],
+    x: 68, y: 764, w: 86, h: 32,
+    pins: { A: { dx: 6, dy: 16, label: 'A' }, B: { dx: 80, dy: 16, label: 'B' } }
+  },
+  r6: {
+    id: 'r6', name: 'R6 10kΩ (PWM PD)', tag: '10k', bands: ['#78350f','#0f172a','#f97316','#eab308'],
+    x: 204, y: 764, w: 86, h: 32,
+    pins: { A: { dx: 6, dy: 16, label: 'A' }, B: { dx: 80, dy: 16, label: 'B' } }
+  },
+
+  // === ROW 3 CENTER: ESP32 DEVKITC 38-PIN ===
+  esp32: {
+    id: 'esp32', name: 'ESP32 DevKitC 38-Pin', tag: 'U1',
+    x: 645, y: 468, w: 250, h: 522,
+    pins: makeEsp32Pins()
+  },
+
+  // === ROW 3 RIGHT-MIDDLE: I2C PULL-UPS, BC547, LEDs & RESISTORS ===
+  r10: {
+    id: 'r10', name: 'R10 4.7kΩ (SDA)', tag: '4.7k', bands: ['#eab308','#7c3aed','#dc2626','#eab308'],
+    x: 1120, y: 492, w: 86, h: 32,
+    pins: { A: { dx: 6, dy: 16, label: 'A' }, B: { dx: 80, dy: 16, label: 'B' } }
+  },
+  r11: {
+    id: 'r11', name: 'R11 4.7kΩ (SCL)', tag: '4.7k', bands: ['#eab308','#7c3aed','#dc2626','#eab308'],
+    x: 1120, y: 556, w: 86, h: 32,
+    pins: { A: { dx: 6, dy: 16, label: 'A' }, B: { dx: 80, dy: 16, label: 'B' } }
+  },
+  r7: {
+    id: 'r7', name: 'R7 1kΩ (BC547 B)', tag: '1k', bands: ['#78350f','#0f172a','#dc2626','#eab308'],
+    x: 1120, y: 650, w: 86, h: 32,
+    pins: { A: { dx: 6, dy: 16, label: 'A' }, B: { dx: 80, dy: 16, label: 'B' } }
+  },
+  bc547: {
+    id: 'bc547', name: 'BC547 (TO-92)', tag: 'Q2',
+    x: 1255, y: 632, w: 72, h: 66,
+    pins: { C: { dx: 16, dy: 58, label: 'C' }, B: { dx: 36, dy: 58, label: 'B' }, E: { dx: 56, dy: 58, label: 'E' } }
+  },
+  r8: {
+    id: 'r8', name: 'R8 220Ω (Red LED)', tag: '220R', bands: ['#dc2626','#dc2626','#78350f','#eab308'],
+    x: 1120, y: 760, w: 86, h: 32,
+    pins: { A: { dx: 6, dy: 16, label: 'A' }, B: { dx: 80, dy: 16, label: 'B' } }
+  },
+  led_alm: {
+    id: 'led_alm', name: 'Red Alarm LED', tag: 'D2', color: 'red',
+    x: 1265, y: 742, w: 54, h: 62,
+    pins: { A: { dx: 18, dy: 56, label: 'A' }, K: { dx: 36, dy: 56, label: 'K' } }
+  },
+  r9: {
+    id: 'r9', name: 'R9 220Ω (Green LED)', tag: '220R', bands: ['#dc2626','#dc2626','#78350f','#eab308'],
+    x: 1120, y: 862, w: 86, h: 32,
+    pins: { A: { dx: 6, dy: 16, label: 'A' }, B: { dx: 80, dy: 16, label: 'B' } }
+  },
+  led_ok: {
+    id: 'led_ok', name: 'Green OK LED', tag: 'D1', color: 'green',
+    x: 1265, y: 844, w: 54, h: 62,
+    pins: { A: { dx: 18, dy: 56, label: 'A' }, K: { dx: 36, dy: 56, label: 'K' } }
+  },
+
+  // === ROW 3 FAR RIGHT: OLED, MICROSD & BUZZER (Aligned x=1485) ===
+  oled: {
+    id: 'oled', name: 'SSD1306 OLED 0.96"', tag: 'OLED',
+    x: 1485, y: 472, w: 270, h: 196,
+    pins: { GND: { dx: 90, dy: 12, label: 'GND' }, VCC: { dx: 120, dy: 12, label: 'VCC' }, SCL: { dx: 150, dy: 12, label: 'SCL' }, SDA: { dx: 180, dy: 12, label: 'SDA' } }
+  },
+  sdcard: {
+    id: 'sdcard', name: 'microSD Module', tag: 'SD1',
+    x: 1485, y: 704, w: 215, h: 144,
+    pins: {
+      CS: { dx: 12, dy: 24, label: 'CS' }, SCK: { dx: 12, dy: 44, label: 'SCK' },
+      MOSI: { dx: 12, dy: 64, label: 'MOSI' }, MISO: { dx: 12, dy: 84, label: 'MISO' },
+      VCC: { dx: 12, dy: 104, label: 'VCC' }, GND: { dx: 12, dy: 124, label: 'GND' }
+    }
+  },
+  buzzer: {
+    id: 'buzzer', name: 'Active Buzzer 5V', tag: 'BUZ1',
+    x: 1525, y: 878, w: 120, h: 116,
+    pins: { POS: { dx: 38, dy: 106, label: '+' }, NEG: { dx: 82, dy: 106, label: '-' } }
+  }
+};
+
+function getPinPos(compId, pinId) {
+  const c = COMPONENTS[compId];
+  if (!c || !c.pins[pinId]) return null;
+  return { x: c.x + c.pins[pinId].dx, y: c.y + c.pins[pinId].dy };
+}
+
+// ============================================================================
+// 2. ORTHOGONAL (STRAIGHT WITH 90° BENDS) NETLIST WITH DEDICATED LANES
+//    Every wire uses clean horizontal/vertical corridors — ZERO mess!
+// ============================================================================
+const WIRES = [
+  // --- +24V POWER (RED) along Top Bus y=30 ---
+  { from: 'dc_jack.V24', to: 'lm2596.IN_P', color: '#dc2626', net: '+24V', mode: 'BUS_Y', lane: BUS_Y.V24 },
+  { from: 'dc_jack.V24', to: 'bldc_drv.VM', color: '#dc2626', net: '+24V', mode: 'BUS_Y', lane: BUS_Y.V24 },
+
+  // --- +5V POWER (ORANGE) along Bus y=240 ---
+  { from: 'lm2596.OUT_P', to: 'ams1117.VIN',     color: '#f97316', net: '+5V', mode: 'BUS_Y', lane: BUS_Y.V5 },
+  { from: 'lm2596.OUT_P', to: 'c1.P1',           color: '#f97316', net: '+5V', mode: 'BUS_Y', lane: BUS_Y.V5 },
+  { from: 'lm2596.OUT_P', to: 'esp32.5V',        color: '#f97316', net: '+5V', mode: 'LEFT_BUS_Y', laneX: 605, laneY: BUS_Y.V5 },
+  { from: 'lm2596.OUT_P', to: 'mpxv7002.P2_VS',  color: '#f97316', net: '+5V', mode: 'BUS_Y', lane: BUS_Y.V5 },
+  { from: 'lm2596.OUT_P', to: 'mpxv5004.P2_VS',  color: '#f97316', net: '+5V', mode: 'BUS_Y', lane: BUS_Y.V5 },
+  { from: 'lm2596.OUT_P', to: 'sdcard.VCC',      color: '#f97316', net: '+5V', mode: 'RIGHT_BUS_Y', laneX: 1455, laneY: BUS_Y.V5 },
+  { from: 'lm2596.OUT_P', to: 'buzzer.POS',      color: '#f97316', net: '+5V', mode: 'RIGHT_BUS_Y', laneX: 1790, laneY: BUS_Y.V5 },
+
+  // --- +3.3V EXTERNAL POWER (YELLOW) along Bus y=432 (NOT connected to ESP32 3V3!) ---
+  { from: 'ams1117.VOUT', to: 'pot_pset.P1',   color: '#eab308', net: '+3.3V_EXT', mode: 'BUS_Y', lane: BUS_Y.V33 },
+  { from: 'ams1117.VOUT', to: 'pot_spo2.P1',   color: '#eab308', net: '+3.3V_EXT', mode: 'BUS_Y', lane: BUS_Y.V33 },
+  { from: 'ams1117.VOUT', to: 'c2.P1',         color: '#eab308', net: '+3.3V_EXT', mode: 'BUS_Y', lane: BUS_Y.V33 },
+  { from: 'ams1117.VOUT', to: 'r10.A',         color: '#eab308', net: '+3.3V_EXT', mode: 'BUS_Y', lane: BUS_Y.V33 },
+  { from: 'ams1117.VOUT', to: 'r11.A',         color: '#eab308', net: '+3.3V_EXT', mode: 'LEFT_BUS_Y', laneX: 1102, laneY: BUS_Y.V33 },
+  { from: 'ams1117.VOUT', to: 'max30102.VIN',  color: '#eab308', net: '+3.3V_EXT', mode: 'BUS_Y', lane: BUS_Y.V33 },
+  { from: 'ams1117.VOUT', to: 'oled.VCC',      color: '#eab308', net: '+3.3V_EXT', mode: 'BUS_Y', lane: BUS_Y.V33 },
+
+  // --- COMMON GROUND (BLACK) cleanly snapped to Upper (y=222) & Lower (y=1024) GND Rails ---
+  { from: 'dc_jack.GND',     to: 'lm2596.IN_N',    color: '#1e293b', net: 'GND', mode: 'BUS_Y', lane: BUS_Y.GND_HI },
+  { from: 'lm2596.IN_N',     to: 'lm2596.OUT_N',   color: '#1e293b', net: 'GND', mode: 'BUS_Y', lane: BUS_Y.GND_HI },
+  { from: 'lm2596.OUT_N',    to: 'ams1117.GND',    color: '#1e293b', net: 'GND', mode: 'BUS_Y', lane: BUS_Y.GND_HI },
+  { from: 'ams1117.GND',     to: 'bldc_drv.GND',   color: '#1e293b', net: 'GND', mode: 'BUS_Y', lane: BUS_Y.GND_HI },
+  { from: 'bldc_drv.GND',    to: 'mpxv7002.P3_GND',color: '#1e293b', net: 'GND', mode: 'BUS_Y', lane: BUS_Y.GND_HI },
+  { from: 'mpxv7002.P3_GND', to: 'mpxv5004.P3_GND',color: '#1e293b', net: 'GND', mode: 'BUS_Y', lane: BUS_Y.GND_HI },
+  { from: 'mpxv5004.P3_GND', to: 'max30102.GND',   color: '#1e293b', net: 'GND', mode: 'BUS_Y', lane: BUS_Y.GND_HI },
+  // Vertical spine x=30 tying Upper GND Rail to Lower GND Rail
+  { from: 'dc_jack.GND',     to: 'c1.P2',          color: '#1e293b', net: 'GND', mode: 'SPINE_L', laneX: 30, laneY: BUS_Y.GND_LO },
+  { from: 'c1.P2',           to: 'c2.P2',          color: '#1e293b', net: 'GND', mode: 'BUS_Y', lane: BUS_Y.GND_LO },
+  { from: 'pot_pset.P3',     to: 'pot_spo2.P3',    color: '#1e293b', net: 'GND', mode: 'BUS_Y', lane: BUS_Y.GND_LO },
+  { from: 'pot_spo2.P3',     to: 'sw_auto.P2',     color: '#1e293b', net: 'GND', mode: 'BUS_Y', lane: BUS_Y.GND_LO },
+  { from: 'sw_auto.P2',      to: 'sw_mute.P2',     color: '#1e293b', net: 'GND', mode: 'BUS_Y', lane: BUS_Y.GND_LO },
+  { from: 'r2.B',            to: 'r4.B',           color: '#1e293b', net: 'GND', mode: 'BUS_Y', lane: BUS_Y.GND_LO },
+  { from: 'r4.B',            to: 'r6.B',           color: '#1e293b', net: 'GND', mode: 'BUS_Y', lane: BUS_Y.GND_LO },
+  { from: 'r6.B',            to: 'esp32.GND_L',    color: '#1e293b', net: 'GND', mode: 'LEFT_BUS_Y', laneX: 618, laneY: BUS_Y.GND_LO },
+  { from: 'esp32.GND_L',     to: 'esp32.GND_R1',   color: '#1e293b', net: 'GND', mode: 'BUS_Y', lane: BUS_Y.GND_LO },
+  { from: 'esp32.GND_R1',    to: 'bc547.E',        color: '#1e293b', net: 'GND', mode: 'BUS_Y', lane: BUS_Y.GND_LO },
+  { from: 'bc547.E',         to: 'led_alm.K',      color: '#1e293b', net: 'GND', mode: 'BUS_Y', lane: BUS_Y.GND_LO },
+  { from: 'led_alm.K',       to: 'led_ok.K',       color: '#1e293b', net: 'GND', mode: 'BUS_Y', lane: BUS_Y.GND_LO },
+  { from: 'led_ok.K',        to: 'sdcard.GND',     color: '#1e293b', net: 'GND', mode: 'BUS_Y', lane: BUS_Y.GND_LO },
+  { from: 'sdcard.GND',      to: 'oled.GND',       color: '#1e293b', net: 'GND', mode: 'RIGHT_BUS_Y', laneX: 1774, laneY: BUS_Y.GND_LO },
+
+  // --- PRESSURE SENSOR DIVIDERS -> ESP32 ADC1 (Dedicated Lanes) ---
+  { from: 'mpxv5004.P4_VOUT', to: 'r1.A',    color: '#0284c7', net: 'MPXV5004_VOUT', mode: 'BUS_Y', lane: 414 },
+  { from: 'r1.B',             to: 'r2.A',    color: '#06b6d4', net: 'PRESS_ADC_G36', mode: 'DIRECT' },
+  { from: 'r1.B',             to: 'esp32.VP', color: '#06b6d4', net: 'PRESS_ADC_G36', mode: 'H_MID', lane: 470 },
+
+  { from: 'mpxv7002.P4_VOUT', to: 'r3.A',    color: '#2563eb', net: 'MPXV7002_VOUT', mode: 'BUS_Y', lane: 404 },
+  { from: 'r3.B',             to: 'r4.A',    color: '#3b82f6', net: 'FLOW_ADC_G39',  mode: 'DIRECT' },
+  { from: 'r3.B',             to: 'esp32.VN', color: '#3b82f6', net: 'FLOW_ADC_G39',  mode: 'H_MID', lane: 492 },
+
+  // --- USER DIALS & SWITCHES -> ESP32 (Dedicated Vertical Channels) ---
+  { from: 'pot_pset.P2', to: 'esp32.G34', color: '#8b5cf6', net: 'PSET_ADC_G34', mode: 'H_MID', lane: 514 },
+  { from: 'pot_spo2.P2', to: 'esp32.G35', color: '#14b8a6', net: 'SPO2_ADC_G35', mode: 'H_MID', lane: 536 },
+  { from: 'sw_auto.P1',  to: 'esp32.G32', color: '#16a34a', net: 'SW_AUTO_G32',  mode: 'H_MID', lane: 558 },
+  { from: 'sw_mute.P1',  to: 'esp32.G33', color: '#d97706', net: 'SW_MUTE_G33',  mode: 'H_MID', lane: 580 },
+
+  // --- BLOWER PWM & 3-PHASE DRIVE ---
+  { from: 'esp32.G25',    to: 'r5.A',         color: '#db2777', net: 'PWM_OUT_G25', mode: 'H_MID', lane: 448 },
+  { from: 'r5.B',         to: 'r6.A',         color: '#ec4899', net: 'BLDC_PWM_IN', mode: 'DIRECT' },
+  { from: 'r5.B',         to: 'bldc_drv.PWM', color: '#ec4899', net: 'BLDC_PWM_IN', mode: 'H_MID', lane: 512 },
+  { from: 'bldc_drv.U',   to: 'blower.U',     color: '#0284c7', net: 'BLDC_U',      mode: 'H_MID', lane: 706 },
+  { from: 'bldc_drv.V',   to: 'blower.V',     color: '#16a34a', net: 'BLDC_V',      mode: 'H_MID', lane: 714 },
+  { from: 'bldc_drv.W',   to: 'blower.W',     color: '#9333ea', net: 'BLDC_W',      mode: 'H_MID', lane: 722 },
+
+  // --- BUZZER NPN DRIVER & STATUS LEDs (Cleanly routed under ESP32) ---
+  { from: 'esp32.G26', to: 'r7.A',       color: '#f43f5e', net: 'BUZ_CTRL_G26', mode: 'UNDER_ESP', laneX1: 626, laneY: 996,  laneX2: 1030 },
+  { from: 'r7.B',      to: 'bc547.B',    color: '#fb7185', net: 'BC547_BASE',   mode: 'L_HV' },
+  { from: 'bc547.C',   to: 'buzzer.NEG', color: '#475569', net: 'BUZ_CATHODE',  mode: 'V_MID', lane: 998 },
+
+  { from: 'esp32.G27', to: 'r8.A',      color: '#dc2626', net: 'LED_ALM_G27', mode: 'UNDER_ESP', laneX1: 612, laneY: 1004, laneX2: 1048 },
+  { from: 'r8.B',      to: 'led_alm.A', color: '#ef4444', net: 'LED_ALM_A',   mode: 'L_HV' },
+  { from: 'esp32.G14', to: 'r9.A',      color: '#16a34a', net: 'LED_OK_G14',  mode: 'UNDER_ESP', laneX1: 598, laneY: 1012, laneX2: 1066 },
+  { from: 'r9.B',      to: 'led_ok.A',  color: '#22c55e', net: 'LED_OK_A',    mode: 'L_HV' },
+
+  // --- I2C BUS (OLED 0x3C + MAX30102 0x57 + 4.7k PULL-UPS) ---
+  { from: 'esp32.G21', to: 'r10.B',        color: '#059669', net: 'I2C_SDA_G21', mode: 'H_MID', lane: 946 },
+  { from: 'r10.B',     to: 'oled.SDA',     color: '#059669', net: 'I2C_SDA_G21', mode: 'BUS_Y', lane: 454 },
+  { from: 'r10.B',     to: 'max30102.SDA', color: '#059669', net: 'I2C_SDA_G21', mode: 'H_MID', lane: 1418 },
+
+  { from: 'esp32.G22', to: 'r11.B',        color: '#0284c7', net: 'I2C_SCL_G22', mode: 'H_MID', lane: 966 },
+  { from: 'r11.B',     to: 'oled.SCL',     color: '#0284c7', net: 'I2C_SCL_G22', mode: 'BUS_Y', lane: 444 },
+  { from: 'r11.B',     to: 'max30102.SCL', color: '#0284c7', net: 'I2C_SCL_G22', mode: 'H_MID', lane: 1434 },
+
+  { from: 'esp32.G4',  to: 'max30102.INT', color: '#9333ea', net: 'OXI_INT_G4',  mode: 'H_MID', lane: 1402 },
+
+  // --- MICROSD VSPI BUS (Clean Parallel Lanes on Right of ESP32) ---
+  { from: 'esp32.G5',  to: 'sdcard.CS',   color: '#4f46e5', net: 'SPI_CS_G5',    mode: 'H_MID', lane: 986 },
+  { from: 'esp32.G18', to: 'sdcard.SCK',  color: '#7c3aed', net: 'SPI_SCK_G18',  mode: 'H_MID', lane: 1000 },
+  { from: 'esp32.G23', to: 'sdcard.MOSI', color: '#a21caf', net: 'SPI_MOSI_G23', mode: 'H_MID', lane: 1014 },
+  { from: 'esp32.G19', to: 'sdcard.MISO', color: '#c026d3', net: 'SPI_MISO_G19', mode: 'H_MID', lane: 1028 }
+];
+
+const AIR_TUBES = [
+  { from: 'blower.OUT',  to: 'venturi.IN',  kind: 'main',  net: 'AIR_MAIN_OUTLET' },
+  { from: 'venturi.OUT', to: 'mask.IN',     kind: 'hose',  net: 'AIR_CORRUGATED_HOSE' },
+  { from: 'mask.OUT',    to: 'lungs.IN',    kind: 'main',  net: 'AIR_PATIENT_AIRWAY' },
+  { from: 'venturi.T1',  to: 'mpxv7002.P1', kind: 'sense', net: 'PNEU_VENTURI_HI' },
+  { from: 'venturi.T2',  to: 'mpxv7002.P2', kind: 'sense', net: 'PNEU_VENTURI_LO' },
+  { from: 'mask.TAP',    to: 'mpxv5004.P1', kind: 'sense', net: 'PNEU_MASK_GAUGE' }
+];
+
+// ============================================================================
+// 3. ORTHOGONAL MANHATTAN WIRE ROUTER (STRAIGHT LINES WITH CLEAN 90° BENDS)
+// ============================================================================
+function computeOrthoPath(a, b, w) {
+  switch (w.mode) {
+    case 'DIRECT':
+      return `M${a.x},${a.y} L${b.x},${b.y}`;
+    case 'L_HV':
+      return `M${a.x},${a.y} L${b.x},${a.y} L${b.x},${b.y}`;
+    case 'L_VH':
+      return `M${a.x},${a.y} L${a.x},${b.y} L${b.x},${b.y}`;
+    case 'H_MID':
+      return `M${a.x},${a.y} L${w.lane},${a.y} L${w.lane},${b.y} L${b.x},${b.y}`;
+    case 'V_MID':
+      return `M${a.x},${a.y} L${a.x},${w.lane} L${b.x},${w.lane} L${b.x},${b.y}`;
+    case 'BUS_Y':
+      return `M${a.x},${a.y} L${a.x},${w.lane} L${b.x},${w.lane} L${b.x},${b.y}`;
+    case 'LEFT_BUS_Y':
+      return `M${a.x},${a.y} L${a.x},${w.laneY} L${w.laneX},${w.laneY} L${w.laneX},${b.y} L${b.x},${b.y}`;
+    case 'RIGHT_BUS_Y':
+      return `M${a.x},${a.y} L${a.x},${w.laneY} L${w.laneX},${w.laneY} L${w.laneX},${b.y} L${b.x},${b.y}`;
+    case 'SPINE_L':
+      return `M${a.x},${a.y} L${w.laneX},${a.y} L${w.laneX},${w.laneY} L${b.x},${w.laneY} L${b.x},${b.y}`;
+    case 'UNDER_ESP':
+      return `M${a.x},${a.y} L${w.laneX1},${a.y} L${w.laneX1},${w.laneY} L${w.laneX2},${w.laneY} L${w.laneX2},${b.y} L${b.x},${b.y}`;
+    default: {
+      const mx = Math.round((a.x + b.x) / 2);
+      return `M${a.x},${a.y} L${mx},${a.y} L${mx},${b.y} L${b.x},${b.y}`;
+    }
+  }
+}
+
+function drawBusRails() {
+  const g = document.getElementById('layerBusRails');
+  g.innerHTML = '';
+  const rails = [
+    { y: BUS_Y.V24,    x1: 120, x2: 560,  col: '#dc2626', lbl: '+24V RAIL' },
+    { y: BUS_Y.GND_HI, x1: 30,  x2: 1500, col: '#1e293b', lbl: 'GND RAIL' },
+    { y: BUS_Y.V5,     x1: 60,  x2: 1790, col: '#f97316', lbl: '+5V RAIL' },
+    { y: BUS_Y.V33,    x1: 50,  x2: 1620, col: '#eab308', lbl: '+3.3V EXT RAIL' },
+    { y: BUS_Y.GND_LO, x1: 30,  x2: 1785, col: '#1e293b', lbl: 'COMMON GND RAIL' }
+  ];
+  rails.forEach(r => {
+    el('line', { x1: r.x1, y1: r.y, x2: r.x2, y2: r.y, stroke: r.col, 'stroke-width': 2.6, opacity: 0.45 }, g);
+    el('text', { x: r.x1 + 4, y: r.y - 4, fill: r.col, 'font-family': 'Consolas,monospace', 'font-size': 9, 'font-weight': 800 }, g).textContent = r.lbl;
+  });
+}
+
+// ============================================================================
+// 4. RENDER COMPONENTS, ORTHOGONAL WIRES & PNEUMATIC TUBES
+// ============================================================================
+const layerAir   = document.getElementById('layerAirTubes');
+const layerComp  = document.getElementById('layerComponents');
+const layerWires = document.getElementById('layerWires');
+const layerPins  = document.getElementById('layerPins');
+
+const compGroups = {};
+const pinElements = {};
+const wireDomList = [];
+const airDomList = [];
+const pinNetMap = {};
+WIRES.forEach(w => { pinNetMap[w.from] = w.net; pinNetMap[w.to] = w.net; });
+AIR_TUBES.forEach(t => { pinNetMap[t.from] = t.net; pinNetMap[t.to] = t.net; });
+
+function renderEsp32(c, g) {
+  el('rect', { x: 0, y: 0, width: c.w, height: c.h, rx: 6, fill: 'url(#pcbBlack)', stroke: '#334155', 'stroke-width': 2, class: 'pcb-outline', filter: 'url(#dropShadow)' }, g);
+  el('rect', { x: 58, y: 4, width: 134, height: 44, rx: 3, fill: '#0b0f14', stroke: '#334155', 'stroke-width': 1 }, g);
+  el('path', { d: 'M74,40 L74,16 L90,16 L90,34 L106,34 L106,16 L122,16 L122,34 L138,34 L138,16 L154,16 L154,34 L170,34 L170,16', fill: 'none', stroke: '#d97706', 'stroke-width': 2.6 }, g);
+  el('rect', { x: 54, y: 52, width: 142, height: 152, rx: 4, fill: 'url(#metalShield)', stroke: '#64748b', 'stroke-width': 1.5 }, g);
+  el('text', { x: 125, y: 122, fill: '#1e293b', 'font-size': 12, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = 'ESP32';
+  el('text', { x: 125, y: 139, fill: '#334155', 'font-size': 9.5, 'font-weight': 700, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = 'WROOM-32';
+  el('rect', { x: 103, y: 312, width: 44, height: 44, rx: 3, fill: '#0f172a', stroke: '#475569' }, g);
+  el('text', { x: 125, y: 338, fill: '#94a3b8', 'font-size': 7.5, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = 'CP2102';
+  el('rect', { x: 56, y: 450, width: 32, height: 22, rx: 3, fill: '#cbd5e1', stroke: '#475569' }, g);
+  el('circle', { cx: 72, cy: 461, r: 6, fill: '#1e293b' }, g);
+  el('text', { x: 72, y: 446, fill: '#e2e8f0', 'font-size': 8, 'font-weight': 700, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = 'EN';
+  el('rect', { x: 162, y: 450, width: 32, height: 22, rx: 3, fill: '#cbd5e1', stroke: '#475569' }, g);
+  el('circle', { cx: 178, cy: 461, r: 6, fill: '#1e293b' }, g);
+  el('text', { x: 178, y: 446, fill: '#e2e8f0', 'font-size': 8, 'font-weight': 700, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = 'BOOT';
+  el('circle', { cx: 74, cy: 492, r: 3.5, fill: '#ef4444', id: 'espPwrLed' }, g);
+  el('rect', { x: 96, y: 484, width: 58, height: 40, rx: 3, fill: 'url(#usbMetal)', stroke: '#475569', 'stroke-width': 1.4 }, g);
+  el('rect', { x: 105, y: 504, width: 40, height: 12, rx: 2, fill: '#1e293b' }, g);
+  el('rect', { x: 4, y: 82, width: 16, height: 402, rx: 2, fill: '#090d16', stroke: '#334155' }, g);
+  el('rect', { x: 230, y: 82, width: 16, height: 402, rx: 2, fill: '#090d16', stroke: '#334155' }, g);
+  ESP32_LEFT_ORDER.forEach(([, lbl], i) => el('text', { x: 24, y: 97 + i * 21, fill: '#e2e8f0', 'font-size': 8.5, 'font-weight': 700, 'font-family': 'Consolas,monospace' }, g).textContent = lbl);
+  ESP32_RIGHT_ORDER.forEach(([, lbl], i) => el('text', { x: 226, y: 97 + i * 21, fill: '#e2e8f0', 'font-size': 8.5, 'font-weight': 700, 'text-anchor': 'end', 'font-family': 'Consolas,monospace' }, g).textContent = lbl);
+}
+
+function renderOled(c, g) {
+  el('rect', { x: 0, y: 0, width: c.w, height: c.h, rx: 6, fill: 'url(#pcbBlue)', stroke: '#3b82f6', 'stroke-width': 1.8, class: 'pcb-outline', filter: 'url(#dropShadow)' }, g);
+  [[14,14],[c.w-14,14],[14,c.h-14],[c.w-14,c.h-14]].forEach(([hx,hy]) => {
+    el('circle', { cx: hx, cy: hy, r: 5, fill: '#eab308', stroke: '#a16207' }, g);
+    el('circle', { cx: hx, cy: hy, r: 2.5, fill: '#f4f2e6' }, g);
+  });
+  [['GND',90],['VCC',120],['SCL',150],['SDA',180]].forEach(([lbl, px]) => {
+    el('text', { x: px, y: 31, fill: '#f8fafc', 'font-size': 8.5, 'font-weight': 700, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = lbl;
+  });
+  el('rect', { x: 14, y: 40, width: 242, height: 136, rx: 4, fill: '#020617', stroke: '#475569', 'stroke-width': 2 }, g);
+  const fo = el('foreignObject', { x: 23, y: 50, width: 224, height: 112 }, g);
+  const cvs = document.createElement('canvas');
+  cvs.id = 'oledBoardCanvas'; cvs.width = 128; cvs.height = 64;
+  cvs.style.cssText = 'width:224px;height:112px;display:block;image-rendering:pixelated;image-rendering:crisp-edges;background:#020617;';
+  fo.appendChild(cvs);
+  el('text', { x: c.w / 2, y: c.h - 6, fill: '#93c5fd', 'font-size': 8.5, 'font-weight': 700, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = 'SSD1306';
+}
+
+function renderMax30102(c, g) {
+  el('rect', { x: 0, y: 0, width: 135, height: c.h, rx: 6, fill: 'url(#pcbRed)', stroke: '#f87171', 'stroke-width': 1.5, class: 'pcb-outline', filter: 'url(#dropShadow)' }, g);
+  el('rect', { x: 56, y: 36, width: 54, height: 54, rx: 5, fill: '#0f172a', stroke: '#cbd5e1', 'stroke-width': 1.5 }, g);
+  el('rect', { x: 64, y: 44, width: 16, height: 38, rx: 2, fill: '#dc2626', id: 'maxRedLed' }, g);
+  el('rect', { x: 86, y: 44, width: 16, height: 38, rx: 2, fill: '#1e293b' }, g);
+  el('text', { x: 82, y: 18, fill: '#fecaca', 'font-size': 9.5, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = 'MAX30102';
+  Object.entries(c.pins).forEach(([, p]) => el('text', { x: 22, y: p.dy + 3, fill: '#fff', 'font-size': 8, 'font-weight': 700, 'font-family': 'Consolas,monospace' }, g).textContent = p.label);
+  el('line', { x1: 135, y1: 63, x2: 166, y2: 63, stroke: '#334155', 'stroke-width': 4 }, g);
+  el('rect', { x: 166, y: 34, width: 64, height: 58, rx: 14, fill: '#334155', stroke: '#64748b', 'stroke-width': 2, filter: 'url(#dropShadow)' }, g);
+  el('rect', { x: 176, y: 44, width: 44, height: 38, rx: 8, fill: '#1e293b' }, g);
+  el('circle', { cx: 198, cy: 63, r: 7, fill: '#ef4444', opacity: 0.75, id: 'clipGlow' }, g);
+  el('text', { x: 198, y: 106, fill: '#334155', 'font-size': 8.5, 'font-weight': 700, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = 'SpO2 Clip';
+}
+
+function renderPressureSensor(c, g, isDiff) {
+  el('rect', { x: 0, y: 16, width: c.w, height: c.h - 16, rx: 5, fill: 'url(#pcbGreen)', stroke: '#4ade80', 'stroke-width': 1.4, class: 'pcb-outline', filter: 'url(#dropShadow)' }, g);
+  if (isDiff) {
+    el('rect', { x: 46, y: 0, width: 16, height: 26, rx: 3, fill: '#334155', stroke: '#94a3b8' }, g);
+    el('rect', { x: 104, y: 0, width: 16, height: 26, rx: 3, fill: '#334155', stroke: '#94a3b8' }, g);
+    el('text', { x: 54, y: 36, fill: '#bbf7d0', 'font-size': 8, 'font-weight': 700, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = 'P1';
+    el('text', { x: 112, y: 36, fill: '#bbf7d0', 'font-size': 8, 'font-weight': 700, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = 'P2';
+  } else {
+    el('rect', { x: 80, y: 0, width: 16, height: 26, rx: 3, fill: '#334155', stroke: '#94a3b8' }, g);
+    el('rect', { x: 118, y: 4, width: 16, height: 20, rx: 3, fill: '#475569', stroke: '#94a3b8' }, g);
+    el('text', { x: 88, y: 36, fill: '#bbf7d0', 'font-size': 8, 'font-weight': 700, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = 'P1';
+    el('text', { x: 126, y: 36, fill: '#86efac', 'font-size': 7.5, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = 'REF';
+  }
+  el('rect', { x: 26, y: 40, width: 114, height: 42, rx: 5, fill: '#18181b', stroke: '#52525b', 'stroke-width': 1.5 }, g);
+  el('text', { x: 83, y: 64, fill: '#e2e8f0', 'font-size': 10, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = c.name;
+  for (let i = 1; i <= 8; i++) {
+    const px = 24 + (i - 1) * 18;
+    el('rect', { x: px - 2.5, y: 82, width: 5, height: 26, fill: '#cbd5e1', stroke: '#64748b', 'stroke-width': 0.7 }, g);
+    el('text', { x: px, y: 97, fill: '#f8fafc', 'font-size': 7.5, 'font-weight': 700, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = String(i);
+  }
+}
+
+function renderMicroSD(c, g) {
+  el('rect', { x: 0, y: 0, width: c.w, height: c.h, rx: 6, fill: 'url(#pcbBlue)', stroke: '#60a5fa', 'stroke-width': 1.6, class: 'pcb-outline', filter: 'url(#dropShadow)' }, g);
+  el('rect', { x: 64, y: 24, width: 130, height: 96, rx: 4, fill: 'url(#metalShield)', stroke: '#475569', 'stroke-width': 1.5 }, g);
+  el('rect', { x: 184, y: 38, width: 26, height: 68, rx: 2, fill: '#0f172a', stroke: '#334155' }, g);
+  el('text', { x: 126, y: 76, fill: '#1e293b', 'font-size': 10.5, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = 'microSD';
+  Object.entries(c.pins).forEach(([, p]) => el('text', { x: 22, y: p.dy + 3, fill: '#e2e8f0', 'font-size': 8.2, 'font-weight': 700, 'font-family': 'Consolas,monospace' }, g).textContent = p.label);
+}
+
+function renderPotentiometer(c, g) {
+  el('rect', { x: 10, y: 6, width: 84, height: 94, rx: 6, fill: '#1d4ed8', stroke: '#60a5fa', 'stroke-width': 1.6, class: 'pcb-outline', filter: 'url(#dropShadow)' }, g);
+  [24, 52, 80].forEach((lx, i) => {
+    el('rect', { x: lx - 3, y: 98, width: 6, height: 18, fill: '#cbd5e1', stroke: '#64748b', 'stroke-width': 0.8 }, g);
+    el('text', { x: lx, y: 96, fill: '#e0f2fe', 'font-size': 8, 'font-weight': 700, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = String(i + 1);
+  });
+  const knob = el('g', { id: `knob_${c.id}`, transform: 'translate(52,52) rotate(0)', class: 'knob-ctrl' }, g);
+  el('circle', { cx: 0, cy: 0, r: 29, fill: 'url(#knobGrad)', stroke: '#94a3b8', 'stroke-width': 2 }, knob);
+  el('circle', { cx: 0, cy: 0, r: 21, fill: '#1e293b', stroke: '#475569' }, knob);
+  el('line', { x1: 0, y1: -6, x2: 0, y2: -25, stroke: '#38bdf8', 'stroke-width': 3.5, 'stroke-linecap': 'round' }, knob);
+  el('text', { x: 52, y: 20, fill: '#f8fafc', 'font-size': 8.5, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = c.id === 'pot_pset' ? 'P_SET' : 'SpO2';
+}
+
+function renderToggleSwitch(c, g) {
+  el('rect', { x: 10, y: 10, width: 66, height: 74, rx: 5, fill: '#0284c7', stroke: '#38bdf8', 'stroke-width': 1.5, class: 'pcb-outline', filter: 'url(#dropShadow)' }, g);
+  el('rect', { x: 23, y: 84, width: 6, height: 14, fill: '#cbd5e1' }, g);
+  el('rect', { x: 57, y: 84, width: 6, height: 14, fill: '#cbd5e1' }, g);
+  const hit = el('g', { class: 'interactive-ctrl', onclick: 'toggleAutoMode()' }, g);
+  el('circle', { cx: 43, cy: 48, r: 16, fill: '#cbd5e1', stroke: '#475569', 'stroke-width': 1.6 }, hit);
+  el('line', { id: 'swAutoBat', x1: 43, y1: 48, x2: 43, y2: 24, stroke: '#0f172a', 'stroke-width': 7, 'stroke-linecap': 'round' }, hit);
+  el('text', { x: 43, y: 78, fill: '#fff', 'font-size': 8.2, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = 'SW1';
+}
+
+function renderPushButton(c, g) {
+  el('rect', { x: 10, y: 10, width: 66, height: 74, rx: 5, fill: '#cbd5e1', stroke: '#64748b', 'stroke-width': 1.6, class: 'pcb-outline', filter: 'url(#dropShadow)' }, g);
+  el('rect', { x: 23, y: 84, width: 6, height: 14, fill: '#94a3b8' }, g);
+  el('rect', { x: 57, y: 84, width: 6, height: 14, fill: '#94a3b8' }, g);
+  const hit = el('g', { class: 'interactive-ctrl', onclick: 'silenceAlarm()' }, g);
+  el('circle', { id: 'swMuteCap', cx: 43, cy: 46, r: 19, fill: '#dc2626', stroke: '#7f1d1d', 'stroke-width': 2 }, hit);
+  el('circle', { cx: 38, cy: 40, r: 5, fill: 'rgba(255,255,255,0.28)' }, hit);
+  el('text', { x: 43, y: 78, fill: '#1e293b', 'font-size': 8.2, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = 'SW2';
+}
+
+function renderBuzzer(c, g) {
+  const hit = el('g', { class: 'interactive-ctrl', onclick: 'testBuzzer()' }, g);
+  el('circle', { cx: 60, cy: 52, r: 44, fill: '#111827', stroke: '#475569', 'stroke-width': 2, class: 'pcb-outline', filter: 'url(#dropShadow)' }, hit);
+  el('circle', { cx: 60, cy: 52, r: 34, fill: '#1e293b', stroke: '#334155' }, hit);
+  el('circle', { cx: 60, cy: 52, r: 9, fill: '#020617', stroke: '#64748b' }, hit);
+  el('text', { x: 38, y: 36, fill: '#f8fafc', 'font-size': 12, 'font-weight': 800, 'font-family': 'Consolas,monospace' }, hit).textContent = '+';
+  el('text', { x: 60, y: 82, fill: '#94a3b8', 'font-size': 8.5, 'font-weight': 700, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, hit).textContent = 'BUZ1';
+  el('circle', { id: 'buzWave1', cx: 60, cy: 52, r: 50, fill: 'none', stroke: '#ef4444', 'stroke-width': 2.5, opacity: 0 }, g);
+  el('circle', { id: 'buzWave2', cx: 60, cy: 52, r: 60, fill: 'none', stroke: '#f59e0b', 'stroke-width': 1.8, opacity: 0 }, g);
+  el('rect', { x: 35, y: 92, width: 6, height: 16, fill: '#cbd5e1' }, g);
+  el('rect', { x: 79, y: 92, width: 6, height: 16, fill: '#cbd5e1' }, g);
+}
+
+function renderBC547(c, g) {
+  el('path', { d: 'M10,38 L10,22 A26,20 0 0,1 62,22 L62,38 Z', fill: '#18181b', stroke: '#52525b', 'stroke-width': 1.5, class: 'pcb-outline', filter: 'url(#dropShadow)' }, g);
+  el('text', { x: 36, y: 30, fill: '#e2e8f0', 'font-size': 8.5, 'font-weight': 700, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = 'BC547';
+  [['C',16],['B',36],['E',56]].forEach(([lbl, lx]) => {
+    el('rect', { x: lx - 2, y: 38, width: 4, height: 22, fill: '#cbd5e1' }, g);
+    el('text', { x: lx, y: 50, fill: '#1e293b', 'font-size': 7.5, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = lbl;
+  });
+}
+
+function renderLED(c, g) {
+  const isRed = c.color === 'red';
+  el('rect', { x: 16, y: 38, width: 4, height: 20, fill: '#cbd5e1' }, g);
+  el('rect', { x: 34, y: 38, width: 4, height: 20, fill: '#cbd5e1' }, g);
+  el('circle', { id: isRed ? 'ledAlmHalo' : 'ledOkHalo', cx: 27, cy: 22, r: 22, fill: isRed ? 'rgba(239,68,68,0)' : 'rgba(34,197,94,0.45)', filter: isRed ? 'url(#glowRed)' : 'url(#glowGreen)' }, g);
+  el('circle', { id: isRed ? 'ledAlmDome' : 'ledOkDome', cx: 27, cy: 22, r: 15, fill: isRed ? '#7f1d1d' : '#22c55e', stroke: isRed ? '#ef4444' : '#16a34a', 'stroke-width': 1.8, class: 'pcb-outline', filter: 'url(#dropShadow)' }, g);
+  el('circle', { cx: 22, cy: 17, r: 4, fill: 'rgba(255,255,255,0.45)' }, g);
+  el('text', { x: 27, y: 50, fill: '#1e293b', 'font-size': 8, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = c.tag;
+}
+
+function renderResistor(c, g) {
+  el('line', { x1: 6, y1: 16, x2: 80, y2: 16, stroke: '#64748b', 'stroke-width': 3 }, g);
+  el('rect', { x: 18, y: 6, width: 50, height: 20, rx: 6, fill: 'url(#resBody)', stroke: '#92400e', 'stroke-width': 1.2, class: 'pcb-outline', filter: 'url(#dropShadow)' }, g);
+  [26, 36, 46, 58].forEach((bx, i) => el('rect', { x: bx, y: 6.8, width: 5, height: 18.4, fill: c.bands[i] }, g));
+  el('text', { x: 43, y: 2, fill: '#1e293b', 'font-size': 8.2, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = `${c.id.toUpperCase()} ${c.tag}`;
+}
+
+function renderCapacitor(c, g) {
+  el('rect', { x: 14, y: 28, width: 4, height: 20, fill: '#94a3b8' }, g);
+  el('rect', { x: 40, y: 28, width: 4, height: 20, fill: '#94a3b8' }, g);
+  el('ellipse', { cx: 29, cy: 18, rx: 19, ry: 14, fill: '#f59e0b', stroke: '#b45309', 'stroke-width': 1.5, class: 'pcb-outline', filter: 'url(#dropShadow)' }, g);
+  el('text', { x: 29, y: 21, fill: '#451a03', 'font-size': 8.5, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = '104';
+  el('text', { x: 29, y: 40, fill: '#1e293b', 'font-size': 7.8, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = c.id.toUpperCase();
+}
+
+function renderDCJack(c, g) {
+  el('rect', { x: 4, y: 12, width: 88, height: 70, rx: 5, fill: '#1e293b', stroke: '#475569', 'stroke-width': 1.8, class: 'pcb-outline', filter: 'url(#dropShadow)' }, g);
+  el('circle', { cx: 34, cy: 47, r: 19, fill: '#090d16', stroke: '#64748b', 'stroke-width': 2 }, g);
+  el('circle', { cx: 34, cy: 47, r: 5.5, fill: '#e2e8f0' }, g);
+  el('text', { x: 60, y: 24, fill: '#f87171', 'font-size': 8.2, 'font-weight': 800, 'font-family': 'Consolas,monospace' }, g).textContent = '+24V';
+  el('text', { x: 64, y: 74, fill: '#cbd5e1', 'font-size': 8.2, 'font-weight': 800, 'font-family': 'Consolas,monospace' }, g).textContent = 'GND';
+  el('text', { x: 48, y: 92, fill: '#1e293b', 'font-size': 8.5, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = '24V DC';
+}
+
+function renderLM2596(c, g) {
+  el('rect', { x: 0, y: 0, width: c.w, height: c.h, rx: 5, fill: 'url(#pcbBlue)', stroke: '#60a5fa', 'stroke-width': 1.6, class: 'pcb-outline', filter: 'url(#dropShadow)' }, g);
+  el('circle', { cx: 40, cy: 56, r: 16, fill: '#cbd5e1', stroke: '#475569' }, g);
+  el('circle', { cx: 120, cy: 56, r: 16, fill: '#cbd5e1', stroke: '#475569' }, g);
+  el('rect', { x: 62, y: 24, width: 36, height: 36, rx: 4, fill: '#1e293b', stroke: '#94a3b8' }, g);
+  el('rect', { x: 68, y: 68, width: 24, height: 20, rx: 2, fill: '#2563eb', stroke: '#93c5fd' }, g);
+  el('circle', { cx: 80, cy: 78, r: 4, fill: '#eab308' }, g);
+  el('text', { x: 80, y: 15, fill: '#e0f2fe', 'font-size': 9, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = 'LM2596 5V';
+  el('text', { x: 20, y: 31, fill: '#fca5a5', 'font-size': 8, 'font-weight': 700, 'font-family': 'Consolas,monospace' }, g).textContent = 'IN+';
+  el('text', { x: 20, y: 87, fill: '#cbd5e1', 'font-size': 8, 'font-weight': 700, 'font-family': 'Consolas,monospace' }, g).textContent = 'IN-';
+  el('text', { x: 140, y: 31, fill: '#fdba74', 'font-size': 8, 'font-weight': 700, 'text-anchor': 'end', 'font-family': 'Consolas,monospace' }, g).textContent = 'OUT+';
+  el('text', { x: 140, y: 87, fill: '#cbd5e1', 'font-size': 8, 'font-weight': 700, 'text-anchor': 'end', 'font-family': 'Consolas,monospace' }, g).textContent = 'OUT-';
+}
+
+function renderAMS1117(c, g) {
+  el('rect', { x: 0, y: 0, width: c.w, height: c.h, rx: 5, fill: 'url(#pcbRed)', stroke: '#f87171', 'stroke-width': 1.5, class: 'pcb-outline', filter: 'url(#dropShadow)' }, g);
+  el('rect', { x: 38, y: 28, width: 30, height: 34, rx: 3, fill: '#18181b', stroke: '#94a3b8' }, g);
+  el('text', { x: 52, y: 15, fill: '#fecaca', 'font-size': 8.5, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = 'AMS1117';
+  el('text', { x: 20, y: 27, fill: '#fdba74', 'font-size': 8, 'font-weight': 700, 'font-family': 'Consolas,monospace' }, g).textContent = 'VIN';
+  el('text', { x: 20, y: 71, fill: '#cbd5e1', 'font-size': 8, 'font-weight': 700, 'font-family': 'Consolas,monospace' }, g).textContent = 'GND';
+  el('text', { x: 84, y: 49, fill: '#fde047', 'font-size': 8, 'font-weight': 700, 'text-anchor': 'end', 'font-family': 'Consolas,monospace' }, g).textContent = '3.3V';
+}
+
+function renderBldcDriver(c, g) {
+  el('rect', { x: 0, y: 0, width: c.w, height: c.h, rx: 5, fill: 'url(#pcbGreen)', stroke: '#4ade80', 'stroke-width': 1.6, class: 'pcb-outline', filter: 'url(#dropShadow)' }, g);
+  el('rect', { x: 48, y: 24, width: 64, height: 78, rx: 3, fill: '#334155', stroke: '#94a3b8' }, g);
+  for (let y = 32; y < 96; y += 10) el('line', { x1: 52, y1: y, x2: 108, y2: y, stroke: '#cbd5e1', 'stroke-width': 2 }, g);
+  el('text', { x: 80, y: 16, fill: '#dcfce7', 'font-size': 9, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = 'BLDC DRIVER';
+  [['VM',28],['GND',64],['PWM',100]].forEach(([lbl, py]) => el('text', { x: 22, y: py + 3, fill: '#fff', 'font-size': 8, 'font-weight': 700, 'font-family': 'Consolas,monospace' }, g).textContent = lbl);
+  [['U',34],['V',64],['W',94]].forEach(([lbl, py]) => el('text', { x: 138, y: py + 3, fill: '#fff', 'font-size': 8, 'font-weight': 700, 'text-anchor': 'end', 'font-family': 'Consolas,monospace' }, g).textContent = lbl);
+}
+
+function renderBlower(c, g) {
+  el('rect', { x: 120, y: 52, width: 52, height: 40, rx: 4, fill: '#334155', stroke: '#64748b', 'stroke-width': 2 }, g);
+  el('circle', { cx: 88, cy: 78, r: 64, fill: 'url(#blowerBody)', stroke: '#64748b', 'stroke-width': 2, class: 'pcb-outline', filter: 'url(#dropShadow)' }, g);
+  el('circle', { cx: 88, cy: 78, r: 44, fill: '#0f172a', stroke: '#475569', 'stroke-width': 2 }, g);
+  const imp = el('g', { id: 'blowerImpeller', transform: 'translate(88,78) rotate(0)' }, g);
+  for (let a = 0; a < 360; a += 45) el('path', { d: 'M0,0 Q14,-17 36,-6 Q19,6 0,0 Z', fill: '#38bdf8', stroke: '#0284c7', 'stroke-width': 0.9, transform: `rotate(${a})` }, imp);
+  el('circle', { cx: 0, cy: 0, r: 9.5, fill: '#e2e8f0', stroke: '#475569' }, imp);
+  el('text', { x: 88, y: 152, fill: '#1e293b', 'font-size': 9, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = '24V BLOWER';
+}
+
+function renderVenturi(c, g) {
+  el('path', { d: 'M6,22 L58,36 L118,36 L169,22 L169,78 L118,64 L58,64 L6,78 Z', fill: 'url(#airTubeGrad)', stroke: '#0369a1', 'stroke-width': 2, class: 'pcb-outline', filter: 'url(#dropShadow)' }, g);
+  el('rect', { x: 49, y: 64, width: 10, height: 38, rx: 2, fill: '#38bdf8', stroke: '#0369a1', 'stroke-width': 1.5 }, g);
+  el('rect', { x: 113, y: 64, width: 10, height: 38, rx: 2, fill: '#38bdf8', stroke: '#0369a1', 'stroke-width': 1.5 }, g);
+  el('text', { x: 88, y: 54, fill: '#0c4a6e', 'font-size': 9.2, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = 'VENTURI';
+  el('text', { x: 54, y: 92, fill: '#0c4a6e', 'font-size': 7.5, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = 'T1';
+  el('text', { x: 118, y: 92, fill: '#0c4a6e', 'font-size': 7.5, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = 'T2';
+}
+
+function renderMask(c, g) {
+  el('path', { id: 'leakPlume', d: 'M88,12 L72,-6 M88,12 L88,-10 M88,12 L104,-6', stroke: '#f59e0b', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.65 }, g);
+  el('path', { d: 'M14,48 Q88,8 160,48 Q168,106 134,130 Q88,142 42,130 Q8,106 14,48 Z', fill: '#e0f2fe', stroke: '#0284c7', 'stroke-width': 2.8, class: 'pcb-outline', filter: 'url(#dropShadow)' }, g);
+  el('path', { d: 'M32,56 Q88,28 142,56 Q146,100 122,116 Q88,124 54,116 Q30,100 32,56 Z', fill: 'rgba(14,165,233,0.18)', stroke: '#38bdf8', 'stroke-width': 1.8 }, g);
+  el('rect', { x: 83, y: 126, width: 10, height: 16, rx: 2, fill: '#0284c7' }, g);
+  el('text', { x: 88, y: 82, fill: '#0369a1', 'font-size': 9.5, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = 'CPAP MASK';
+}
+
+function renderLungs(c, g) {
+  el('rect', { x: 0, y: 0, width: c.w, height: c.h, rx: 10, fill: 'rgba(255,255,255,0.65)', stroke: '#94a3b8', 'stroke-width': 1.4, class: 'pcb-outline' }, g);
+  const lungG = el('g', { id: 'lungGraphic', transform: 'translate(124,90) scale(1)' }, g);
+  el('rect', { x: -8, y: -70, width: 16, height: 46, rx: 5, fill: '#fda4af', stroke: '#be123c', 'stroke-width': 2 }, lungG);
+  el('path', { d: 'M0,-26 L-34,-4 M0,-26 L34,-4', stroke: '#be123c', 'stroke-width': 7, 'stroke-linecap': 'round' }, lungG);
+  el('path', { id: 'lungL', d: 'M-14,-22 C-64,-34 -84,20 -70,60 C-56,82 -16,72 -14,40 Z', fill: 'url(#lungGradHealthy)', stroke: '#9f1239', 'stroke-width': 2, filter: 'url(#dropShadow)' }, lungG);
+  el('path', { id: 'lungR', d: 'M14,-22 C64,-34 84,20 70,60 C56,82 16,72 14,40 Z', fill: 'url(#lungGradHealthy)', stroke: '#9f1239', 'stroke-width': 2, filter: 'url(#dropShadow)' }, lungG);
+  el('text', { x: 124, y: 168, fill: '#9f1239', 'font-size': 9, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, g).textContent = 'LUNGS';
+}
+
+function buildAll() {
+  drawBusRails();
+  const partsList = document.getElementById('partsList');
+  let count = 0;
+
+  for (const c of Object.values(COMPONENTS)) {
+    count++;
+    const g = el('g', { id: `comp_${c.id}`, class: 'comp-group', transform: `translate(${c.x},${c.y})` }, layerComp);
+    compGroups[c.id] = g;
+
+    if (c.id === 'esp32') renderEsp32(c, g);
+    else if (c.id === 'oled') renderOled(c, g);
+    else if (c.id === 'max30102') renderMax30102(c, g);
+    else if (c.id === 'mpxv7002') renderPressureSensor(c, g, true);
+    else if (c.id === 'mpxv5004') renderPressureSensor(c, g, false);
+    else if (c.id === 'sdcard') renderMicroSD(c, g);
+    else if (c.id === 'pot_pset' || c.id === 'pot_spo2') renderPotentiometer(c, g);
+    else if (c.id === 'sw_auto') renderToggleSwitch(c, g);
+    else if (c.id === 'sw_mute') renderPushButton(c, g);
+    else if (c.id === 'buzzer') renderBuzzer(c, g);
+    else if (c.id === 'bc547') renderBC547(c, g);
+    else if (c.id === 'led_alm' || c.id === 'led_ok') renderLED(c, g);
+    else if (c.bands) renderResistor(c, g);
+    else if (c.id === 'c1' || c.id === 'c2') renderCapacitor(c, g);
+    else if (c.id === 'dc_jack') renderDCJack(c, g);
+    else if (c.id === 'lm2596') renderLM2596(c, g);
+    else if (c.id === 'ams1117') renderAMS1117(c, g);
+    else if (c.id === 'bldc_drv') renderBldcDriver(c, g);
+    else if (c.id === 'blower') renderBlower(c, g);
+    else if (c.id === 'venturi') renderVenturi(c, g);
+    else if (c.id === 'mask') renderMask(c, g);
+    else if (c.id === 'lungs') renderLungs(c, g);
+
+    g.addEventListener('mousedown', (e) => {
+      if (e.target.closest('.knob-ctrl') || e.target.closest('.interactive-ctrl')) return;
+      e.stopPropagation();
+      startCompDrag(c.id, e);
+    });
+
+    const item = document.createElement('div');
+    item.className = 'device-item';
+    item.innerHTML = `<span>${c.name}</span><span class="dev-tag">${c.tag}</span>`;
+    item.onclick = () => locatePart(c.id, item);
+    partsList.appendChild(item);
+  }
+  document.getElementById('partCountBadge').textContent = String(count);
+
+  // Pins from single registry
+  layerPins.innerHTML = '';
+  for (const c of Object.values(COMPONENTS)) {
+    for (const [pid, p] of Object.entries(c.pins)) {
+      const pos = getPinPos(c.id, pid);
+      const key = `${c.id}.${pid}`;
+      const net = pinNetMap[key] || `${c.name}.${p.label}`;
+      const node = el('circle', {
+        cx: pos.x, cy: pos.y, r: p.air ? 5 : 4,
+        fill: p.air ? '#0284c7' : 'url(#goldPin)',
+        stroke: p.air ? '#e0f2fe' : '#1e293b', 'stroke-width': 1.1,
+        class: 'pin-hit', 'data-net': net
+      }, layerPins);
+      node.addEventListener('mouseenter', (e) => highlightNet(net, e));
+      node.addEventListener('mousemove', (e) => moveNetTooltip(e));
+      node.addEventListener('mouseleave', clearNetHighlight);
+      pinElements[key] = node;
+    }
+  }
+
+  // Orthogonal Wires
+  layerWires.innerHTML = '';
+  WIRES.forEach(w => {
+    const [c1, p1] = w.from.split('.'), [c2, p2] = w.to.split('.');
+    const a = getPinPos(c1, p1), b = getPinPos(c2, p2);
+    if (!a || !b) return;
+    const d = computeOrthoPath(a, b, w);
+    const wg = el('g', { class: 'wire-group', 'data-net': w.net }, layerWires);
+    const pCore = el('path', { d, fill: 'none', stroke: w.color, 'stroke-width': 2.4, 'stroke-linejoin': 'round', 'stroke-linecap': 'square', class: 'wire-core' }, wg);
+    const j1 = el('circle', { cx: a.x, cy: a.y, r: 3.2, fill: w.color }, wg);
+    const j2 = el('circle', { cx: b.x, cy: b.y, r: 3.2, fill: w.color }, wg);
+    wg.addEventListener('mouseenter', (e) => highlightNet(w.net, e));
+    wg.addEventListener('mousemove', (e) => moveNetTooltip(e));
+    wg.addEventListener('mouseleave', clearNetHighlight);
+    wireDomList.push({ w, c1, p1, c2, p2, pCore, j1, j2 });
+  });
+
+  // Straight Orthogonal Pneumatic Air Tubes
+  layerAir.innerHTML = '';
+  AIR_TUBES.forEach(t => {
+    const [c1, p1] = t.from.split('.'), [c2, p2] = t.to.split('.');
+    const a = getPinPos(c1, p1), b = getPinPos(c2, p2);
+    if (!a || !b) return;
+    const d = t.kind === 'sense'
+      ? `M${a.x},${a.y} L${a.x},${Math.round((a.y+b.y)/2)} L${b.x},${Math.round((a.y+b.y)/2)} L${b.x},${b.y}`
+      : `M${a.x},${a.y} L${b.x},${b.y}`;
+    const tg = el('g', { class: 'wire-group', 'data-net': t.net }, layerAir);
+    const width = t.kind === 'sense' ? 6 : 15;
+    const pOut  = el('path', { d, fill: 'none', stroke: '#0369a1', 'stroke-width': width + 3, 'stroke-linejoin': 'round' }, tg);
+    const pBody = el('path', { d, fill: 'none', stroke: t.kind === 'hose' ? '#38bdf8' : '#7dd3fc', 'stroke-width': width, 'stroke-linejoin': 'round' }, tg);
+    const pRibs = t.kind === 'hose' ? el('path', { d, fill: 'none', stroke: 'rgba(12,74,110,0.35)', 'stroke-width': width - 2, 'stroke-dasharray': '4,5' }, tg) : null;
+    const pFlow = el('path', { d, fill: 'none', stroke: '#e0f2fe', 'stroke-width': t.kind === 'sense' ? 2 : 5, 'stroke-dasharray': '10,12', class: 'air-flow-anim' }, tg);
+    tg.addEventListener('mouseenter', (e) => highlightNet(t.net, e));
+    tg.addEventListener('mousemove', (e) => moveNetTooltip(e));
+    tg.addEventListener('mouseleave', clearNetHighlight);
+    airDomList.push({ t, c1, p1, c2, p2, pOut, pBody, pRibs, pFlow });
+  });
+}
+
+function updateAttachedGeometry() {
+  for (const c of Object.values(COMPONENTS)) {
+    for (const pid of Object.keys(c.pins)) {
+      const pos = getPinPos(c.id, pid);
+      const node = pinElements[`${c.id}.${pid}`];
+      if (node) { node.setAttribute('cx', pos.x); node.setAttribute('cy', pos.y); }
+    }
+  }
+  for (const item of wireDomList) {
+    const a = getPinPos(item.c1, item.p1), b = getPinPos(item.c2, item.p2);
+    item.pCore.setAttribute('d', computeOrthoPath(a, b, item.w));
+    item.j1.setAttribute('cx', a.x); item.j1.setAttribute('cy', a.y);
+    item.j2.setAttribute('cx', b.x); item.j2.setAttribute('cy', b.y);
+  }
+  for (const item of airDomList) {
+    const a = getPinPos(item.c1, item.p1), b = getPinPos(item.c2, item.p2);
+    const d = item.t.kind === 'sense'
+      ? `M${a.x},${a.y} L${a.x},${Math.round((a.y+b.y)/2)} L${b.x},${Math.round((a.y+b.y)/2)} L${b.x},${b.y}`
+      : `M${a.x},${a.y} L${b.x},${b.y}`;
+    item.pOut.setAttribute('d', d);
+    item.pBody.setAttribute('d', d);
+    if (item.pRibs) item.pRibs.setAttribute('d', d);
+    item.pFlow.setAttribute('d', d);
+  }
+}
+
+// ============================================================================
+// 5. NET HIGHLIGHT, PAN/ZOOM, DRAGGING & KNOB INTERACTION
+// ============================================================================
+const netTooltip = document.getElementById('netTooltip');
+function highlightNet(net, e) {
+  netTooltip.textContent = `NET: ${net}`;
+  netTooltip.style.display = 'block';
+  moveNetTooltip(e);
+  document.querySelectorAll('.wire-group').forEach(wg => {
+    if (wg.getAttribute('data-net') === net) { wg.classList.add('net-hl'); wg.classList.remove('net-dim'); }
+    else { wg.classList.add('net-dim'); wg.classList.remove('net-hl'); }
+  });
+  document.querySelectorAll('.pin-hit').forEach(p => {
+    if (p.getAttribute('data-net') === net) p.classList.add('net-hl');
+    else p.classList.remove('net-hl');
+  });
+}
+function moveNetTooltip(e) { netTooltip.style.left = (e.clientX + 12) + 'px'; netTooltip.style.top = (e.clientY + 12) + 'px'; }
+function clearNetHighlight() {
+  netTooltip.style.display = 'none';
+  document.querySelectorAll('.wire-group').forEach(wg => wg.classList.remove('net-hl', 'net-dim'));
+  document.querySelectorAll('.pin-hit').forEach(p => p.classList.remove('net-hl'));
+}
+
+const workbench = document.getElementById('workbench');
+const viewport = document.getElementById('viewport');
+let viewX = 16, viewY = 16, viewScale = 0.65;
+
+function applyView() { viewport.setAttribute('transform', `translate(${viewX.toFixed(1)},${viewY.toFixed(1)}) scale(${viewScale.toFixed(4)})`); }
+function fitToScreen() {
+  const r = workbench.getBoundingClientRect();
+  const worldW = 1845, worldH = 1060;
+  const s = Math.min((r.width - 16) / worldW, (r.height - 16) / worldH);
+  viewScale = Math.max(0.28, Math.min(1.2, s));
+  viewX = (r.width - worldW * viewScale) / 2;
+  viewY = (r.height - worldH * viewScale) / 2;
+  applyView();
+}
+function zoomBy(factor, cx = null, cy = null) {
+  const r = workbench.getBoundingClientRect();
+  const px = cx !== null ? cx - r.left : r.width / 2;
+  const py = cy !== null ? cy - r.top : r.height / 2;
+  const nextScale = Math.max(0.22, Math.min(2.6, viewScale * factor));
+  const ratio = nextScale / viewScale;
+  viewX = px - (px - viewX) * ratio; viewY = py - (py - viewY) * ratio; viewScale = nextScale;
+  applyView();
+}
+workbench.addEventListener('wheel', (e) => { e.preventDefault(); zoomBy(e.deltaY < 0 ? 1.12 : 0.89, e.clientX, e.clientY); }, { passive: false });
+
+let isPanning = false, panStartX = 0, panStartY = 0;
+workbench.addEventListener('mousedown', (e) => {
+  if (e.target.closest('.comp-group') || e.target.closest('.zoom-hud')) return;
+  isPanning = true; workbench.classList.add('panning');
+  panStartX = e.clientX - viewX; panStartY = e.clientY - viewY;
+});
+
+let dragCompId = null, dragOffX = 0, dragOffY = 0;
+function startCompDrag(compId, e) {
+  dragCompId = compId;
+  const r = workbench.getBoundingClientRect();
+  dragOffX = (e.clientX - r.left - viewX) / viewScale - COMPONENTS[compId].x;
+  dragOffY = (e.clientY - r.top - viewY) / viewScale - COMPONENTS[compId].y;
+  compGroups[compId].classList.add('dragging');
+}
+
+let dragKnobId = null, knobStartY = 0, knobStartVal = 0;
+function bindKnobInteractions() {
+  ['pot_pset', 'pot_spo2'].forEach(id => {
+    const knob = document.getElementById(`knob_${id}`);
+    knob.addEventListener('mousedown', (e) => {
+      e.stopPropagation(); dragKnobId = id; knobStartY = e.clientY;
+      knobStartVal = id === 'pot_pset' ? targetP : lungSpo2; ensureAudio();
+    });
+    knob.addEventListener('wheel', (e) => {
+      e.preventDefault(); e.stopPropagation();
+      const dir = e.deltaY < 0 ? 1 : -1;
+      if (id === 'pot_pset') manualStepSetpoint(dir * 0.5);
+      else stepLungSpo2(dir * 1);
+    }, { passive: false });
+  });
+}
+
+window.addEventListener('mousemove', (e) => {
+  const r = workbench.getBoundingClientRect();
+  if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
+    const wx = ((e.clientX - r.left - viewX) / viewScale).toFixed(1);
+    const wy = ((e.clientY - r.top - viewY) / viewScale).toFixed(1);
+    document.getElementById('coordsTxt').innerHTML = `x: +${wx} &nbsp; y: +${wy}`;
+  }
+  if (isPanning) {
+    viewX = e.clientX - panStartX; viewY = e.clientY - panStartY; applyView();
+  } else if (dragCompId) {
+    const c = COMPONENTS[dragCompId];
+    c.x = Math.round(((e.clientX - r.left - viewX) / viewScale - dragOffX) / 4) * 4;
+    c.y = Math.round(((e.clientY - r.top - viewY) / viewScale - dragOffY) / 4) * 4;
+    compGroups[dragCompId].setAttribute('transform', `translate(${c.x},${c.y})`);
+    updateAttachedGeometry();
+  } else if (dragKnobId) {
+    const dy = knobStartY - e.clientY;
+    if (dragKnobId === 'pot_pset') {
+      autoMode = false; autoDemo = false; updateDemoBtn(); updateModeButtons();
+      targetP = Math.max(4, Math.min(20, Math.round((knobStartVal + dy * 0.08) * 2) / 2));
+    } else {
+      autoDemo = false; updateDemoBtn();
+      lungSpo2 = Math.max(75, Math.min(100, Math.round(knobStartVal + dy * 0.15)));
+      if (lungSpo2 < 92) { alarmSilenced = false; spo2AlarmActive = true; }
+    }
+  }
+});
+
+window.addEventListener('mouseup', () => {
+  if (isPanning) { isPanning = false; workbench.classList.remove('panning'); }
+  if (dragCompId) { compGroups[dragCompId].classList.remove('dragging'); dragCompId = null; }
+  dragKnobId = null;
+});
+
+function locatePart(compId, listItem) {
+  document.querySelectorAll('.device-item').forEach(i => i.classList.remove('selected'));
+  if (listItem) listItem.classList.add('selected');
+  const c = COMPONENTS[compId], r = workbench.getBoundingClientRect();
+  viewScale = Math.max(viewScale, 0.9);
+  viewX = r.width / 2 - (c.x + c.w / 2) * viewScale;
+  viewY = r.height / 2 - (c.y + c.h / 2) * viewScale;
+  applyView();
+  const g = compGroups[compId];
+  g.classList.add('locate-flash');
+  setTimeout(() => g.classList.remove('locate-flash'), 1100);
+}
+
+// ============================================================================
+// 6. TRUE 128x64 MONOCHROME PIXEL OLED ENGINE
+// ============================================================================
+const FONT5X7 = {
+  ' ': [0x00,0x00,0x00,0x00,0x00], '!': [0x00,0x00,0x5F,0x00,0x00], '%': [0x23,0x13,0x08,0x64,0x62],
+  '+': [0x08,0x08,0x3E,0x08,0x08], '-': [0x08,0x08,0x08,0x08,0x08], '.': [0x00,0x60,0x60,0x00,0x00],
+  '/': [0x20,0x10,0x08,0x04,0x02], ':': [0x00,0x36,0x36,0x00,0x00], '0': [0x3E,0x51,0x49,0x45,0x3E],
+  '1': [0x00,0x42,0x7F,0x40,0x00], '2': [0x42,0x61,0x51,0x49,0x46], '3': [0x21,0x41,0x45,0x4B,0x31],
+  '4': [0x18,0x14,0x12,0x7F,0x10], '5': [0x27,0x45,0x45,0x45,0x39], '6': [0x3C,0x4A,0x49,0x49,0x30],
+  '7': [0x01,0x71,0x09,0x05,0x03], '8': [0x36,0x49,0x49,0x49,0x36], '9': [0x06,0x49,0x49,0x29,0x1E],
+  'A': [0x7E,0x11,0x11,0x11,0x7E], 'B': [0x7F,0x49,0x49,0x49,0x36], 'C': [0x3E,0x41,0x41,0x41,0x22],
+  'D': [0x7F,0x41,0x41,0x22,0x1C], 'E': [0x7F,0x49,0x49,0x49,0x41], 'F': [0x7F,0x09,0x09,0x09,0x01],
+  'G': [0x3E,0x41,0x49,0x49,0x7A], 'H': [0x7F,0x08,0x08,0x08,0x7F], 'I': [0x00,0x41,0x7F,0x41,0x00],
+  'K': [0x7F,0x08,0x14,0x22,0x41], 'L': [0x7F,0x40,0x40,0x40,0x40], 'M': [0x7F,0x02,0x0C,0x02,0x7F],
+  'N': [0x7F,0x04,0x08,0x10,0x7F], 'O': [0x3E,0x41,0x41,0x41,0x3E], 'P': [0x7F,0x09,0x09,0x09,0x06],
+  'R': [0x7F,0x09,0x19,0x29,0x46], 'S': [0x46,0x49,0x49,0x49,0x31], 'T': [0x01,0x01,0x7F,0x01,0x01],
+  'U': [0x3F,0x40,0x40,0x40,0x3F], 'V': [0x1F,0x20,0x40,0x20,0x1F], 'W': [0x3F,0x40,0x38,0x40,0x3F],
+  'Y': [0x07,0x08,0x70,0x08,0x07], '_': [0x40,0x40,0x40,0x40,0x40], 'b': [0x7F,0x48,0x44,0x44,0x38],
+  'c': [0x38,0x44,0x44,0x44,0x20], 'm': [0x7C,0x04,0x18,0x04,0x78], 'o': [0x38,0x44,0x44,0x44,0x38],
+  'p': [0x7C,0x14,0x14,0x14,0x08]
+};
+
+function oledDrawText(ctx, text, x, y, color = '#7dd3fc') {
+  ctx.fillStyle = color;
+  let cx = x;
+  for (let i = 0; i < text.length; i++) {
+    const ch = FONT5X7[text[i]] || FONT5X7[text[i].toUpperCase()] || FONT5X7[' '];
+    for (let col = 0; col < 5; col++) {
+      const bits = ch[col];
+      for (let row = 0; row < 7; row++) if ((bits >> row) & 1) ctx.fillRect(cx + col, y + row, 1, 1);
+    }
+    cx += 6;
+  }
+}
+
+function renderOledScreen() {
+  const boardCvs = document.getElementById('oledBoardCanvas');
+  const dockCvs = document.getElementById('oledDockCanvas');
+  if (!boardCvs || !dockCvs) return;
+  const ctx = dockCvs.getContext('2d');
+  ctx.fillStyle = '#020617'; ctx.fillRect(0, 0, 128, 64);
+
+  if (simState === 'STOPPED') {
+    oledDrawText(ctx, 'CPAP STANDBY', 28, 28, '#38bdf8');
+  } else {
+    const isAlarm = ['APNEA','PROLONGED_APNEA','OVER_PRESSURE','CIRCUIT_DISCONNECT','LOW_SPO2_ALARM','LOW_SPO2_TITRATING'].includes(eventFlag);
+    if (isAlarm) {
+      const flash = Math.floor(simTime * 3) % 2 === 0;
+      if (flash) { ctx.fillStyle = '#38bdf8'; ctx.fillRect(0, 0, 128, 16); oledDrawText(ctx, '!! ALARM !!', 31, 4, '#020617'); }
+      else oledDrawText(ctx, '!! ALARM !!', 31, 4, '#38bdf8');
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(0, 16, 128, 1);
+      const shortEv = eventFlag.replace('LOW_SPO2_TITRATING', 'LOW SpO2 RAMP').replace('CIRCUIT_DISCONNECT', 'DISCONNECT').replace('PROLONGED_APNEA', 'PROL APNEA');
+      oledDrawText(ctx, shortEv.slice(0, 20), 4, 22, '#e0f2fe');
+      oledDrawText(ctx, `SET:${targetP.toFixed(1)}  P:${pMeas.toFixed(1)}`, 4, 36, '#e0f2fe');
+      oledDrawText(ctx, `SpO2:${Math.round(lungSpo2)}%  HR:${heartRate}`, 4, 50, '#e0f2fe');
+    } else {
+      const page = Math.floor(simTime / 4) % 2;
+      oledDrawText(ctx, (autoMode ? 'AUTO-CPAP' : 'MANUAL') + (page === 0 ? '  P1/2' : '  P2/2'), 3, 4, '#38bdf8');
+      ctx.fillStyle = '#0ea5e9'; ctx.fillRect(0, 15, 128, 1);
+      if (page === 0) {
+        oledDrawText(ctx, `SET : ${targetP.toFixed(1)} cmH2O`, 4, 20, '#e0f2fe');
+        oledDrawText(ctx, `MASK: ${pMeas.toFixed(1)} cmH2O`, 4, 31, '#e0f2fe');
+        oledDrawText(ctx, `SpO2: ${Math.round(lungSpo2)}%`, 4, 43, '#e0f2fe');
+        oledDrawText(ctx, `HR  : ${heartRate} bpm`, 4, 54, '#e0f2fe');
+      } else {
+        oledDrawText(ctx, `FLOW: ${qPatEst >= 0 ? '+' : ''}${qPatEst.toFixed(1)} L/m`, 4, 20, '#e0f2fe');
+        oledDrawText(ctx, `LEAK: ${qLeakEst.toFixed(1)} L/m`, 4, 31, '#e0f2fe');
+        oledDrawText(ctx, `RR:${estRR.toFixed(0)}  VT:${estVT}mL`, 4, 43, '#e0f2fe');
+        oledDrawText(ctx, `PWM : ${Math.round(uPwm * 100)}%`, 4, 54, '#e0f2fe');
+      }
+    }
+  }
+  const bctx = boardCvs.getContext('2d');
+  bctx.imageSmoothingEnabled = false;
+  bctx.clearRect(0, 0, 128, 64);
+  bctx.drawImage(dockCvs, 0, 0);
+}
+
+// ============================================================================
+// 7. SERIAL MONITOR (115200 BAUD) & NETLIST SELF-TEST
+// ============================================================================
+const serialBody = document.getElementById('serialBody');
+let serialAutoScroll = true, lastSerialSec = -1;
+
+function serialPrint(text, cls = '') {
+  const div = document.createElement('div');
+  div.className = 'ser-line ' + cls; div.textContent = text;
+  serialBody.appendChild(div);
+  while (serialBody.childNodes.length > 400) serialBody.removeChild(serialBody.firstChild);
+  if (serialAutoScroll) serialBody.scrollTop = serialBody.scrollHeight;
+}
+function clearSerial() { serialBody.innerHTML = ''; }
+function toggleAutoScroll() {
+  serialAutoScroll = !serialAutoScroll;
+  const b = document.getElementById('btnAutoScroll');
+  b.textContent = `Autoscroll: ${serialAutoScroll ? 'ON' : 'OFF'}`;
+  b.classList.toggle('active', serialAutoScroll);
+}
+function toggleSerialCollapse() {
+  const collapsed = document.getElementById('serialPanel').classList.toggle('collapsed');
+  document.getElementById('serChevron').innerHTML = collapsed ? '&#9656;' : '&#9662;';
+  document.getElementById('btnToggleSerial').classList.toggle('active', !collapsed);
+  setTimeout(fitToScreen, 30);
+}
+
+function runNetlistSelfTest() {
+  const total = WIRES.length + AIR_TUBES.length;
+  let okCount = 0; const missing = [];
+  for (const w of WIRES) {
+    const [c1, p1] = w.from.split('.'), [c2, p2] = w.to.split('.');
+    if (getPinPos(c1, p1) && getPinPos(c2, p2)) okCount++; else missing.push(`${w.from}->${w.to}`);
+  }
+  for (const t of AIR_TUBES) {
+    const [c1, p1] = t.from.split('.'), [c2, p2] = t.to.split('.');
+    if (getPinPos(c1, p1) && getPinPos(c2, p2)) okCount++; else missing.push(`${t.from}->${t.to}`);
+  }
+  if (WIRES.some(w => w.from === 'esp32.3V3' || w.to === 'esp32.3V3')) missing.push('esp32.3V3 must stay isolated');
+  if (missing.length === 0) serialPrint(`NETLIST OK: ${okCount}/${total} connected`, 'ser-sys');
+  else serialPrint(`NETLIST ERROR: ${okCount}/${total} | ${missing.join(', ')}`, 'ser-err');
+}
+
+// ============================================================================
+// 8. 100 Hz PHYSICS, PID, SpO2 AUTO-CPAP & WEB AUDIO
+// ============================================================================
+const DT_FAST = 0.01, TAU_BLOWER = 0.050, P_MAX_BLOWER = 28.0, R_BLOWER = 0.065, C_CIRCUIT = 0.015, C_LEAK_BASE = 8.5, K_VENTURI = 0.05;
+let simState = 'RUNNING', simTime = 0, fastTicks = 0;
+let autoMode = true, autoDemo = false, demoElapsed = 0;
+let targetP = 10.0, lungSpo2 = 97.0, heartRate = 72, alarmSilenced = false, patientRR = 15, patientVT = 500, scenario = 'normal';
+let spo2AlarmActive = false, lastTitrationTime = -5;
+let uPwm = 0.36, uEff = 0.36, pMask = 10.0, qBlower = 26.9, qLeak = 26.9, qPatient = 0.0, qTotal = 26.9, deltaPVenturi = 36.0, breathPhase = 0;
+let sensorDrift = 0.0, pMeas = 10.0, deltaPMeas = 36.0, qTotalMeas = 26.9, pidIntegral = 0.0, pidPrevErr = 0.0, pidErr = 0.0;
+const LEAK_WIN = 1200; let leakRing = new Float32Array(LEAK_WIN), leakIdx = 0, leakSum = 0, qLeakEst = 26.9, qPatEst = 0.0;
+let inInspiration = false, lastZeroCrossTime = -4.0, estRR = 15.0, inspVolAcc = 0.0, estVT = 500;
+let flowDropTimer = 0.0, dropKind = 'NONE', apneaCount = 0, hypopneaCount = 0, eventCountedThisEpisode = false, disconnectTimer = 0.0, eventFlag = 'NORMAL';
+let impellerAngle = 0, dashOffset = 0, buzzerVisualTimer = 0, lastAlarmSoundTime = -10;
+const PLOT_LEN = 300, plotBuf = { pSet: [], pMask: [], qPat: [], spo2: [], qLeak: [], ev: [] };
+const CSV_HEADER = 'timestamp_ms,target_cmH2O,mask_cmH2O,patient_flow_Lpm,leak_Lpm,tidal_vol_mL,rr_bpm,spo2_pct,mode,event_flag';
+let csvRows = [];
+
+let soundEnabled = true, masterVol = 0.55, audioCtx = null, masterGain = null, blowerOsc = null, blowerGain = null, airNoiseGain = null, airNoiseFilter = null, leakHissGain = null;
+function createWhiteNoiseBuffer(ctx) { const b = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return b; }
+function ensureAudio() {
+  if (!soundEnabled) return false;
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+    audioCtx = new AC(); masterGain = audioCtx.createGain(); masterGain.gain.value = masterVol; masterGain.connect(audioCtx.destination);
+    blowerOsc = audioCtx.createOscillator(); const bF = audioCtx.createBiquadFilter(); blowerGain = audioCtx.createGain();
+    blowerOsc.type = 'triangle'; blowerOsc.frequency.value = 140; bF.type = 'lowpass'; bF.frequency.value = 420; blowerGain.gain.value = 0.0001;
+    blowerOsc.connect(bF); bF.connect(blowerGain); blowerGain.connect(masterGain); blowerOsc.start();
+    const nb = createWhiteNoiseBuffer(audioCtx);
+    const aS = audioCtx.createBufferSource(); aS.buffer = nb; aS.loop = true;
+    airNoiseFilter = audioCtx.createBiquadFilter(); airNoiseFilter.type = 'bandpass'; airNoiseFilter.frequency.value = 480; airNoiseFilter.Q.value = 1.4;
+    airNoiseGain = audioCtx.createGain(); airNoiseGain.gain.value = 0.0001;
+    aS.connect(airNoiseFilter); airNoiseFilter.connect(airNoiseGain); airNoiseGain.connect(masterGain); aS.start();
+    const lS = audioCtx.createBufferSource(); lS.buffer = nb; lS.loop = true;
+    const lF = audioCtx.createBiquadFilter(); lF.type = 'highpass'; lF.frequency.value = 2600;
+    leakHissGain = audioCtx.createGain(); leakHissGain.gain.value = 0.0001;
+    lS.connect(lF); lF.connect(leakHissGain); leakHissGain.connect(masterGain); lS.start();
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return true;
+}
+window.addEventListener('pointerdown', () => { if (soundEnabled) ensureAudio(); }, { passive: true });
+function playClick(freq = 1000) {
+  if (!ensureAudio()) return; const now = audioCtx.currentTime, o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = 'sine'; o.frequency.setValueAtTime(freq, now); o.frequency.exponentialRampToValueAtTime(320, now + 0.025);
+  g.gain.setValueAtTime(0.08, now); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.028);
+  o.connect(g); g.connect(masterGain); o.start(now); o.stop(now + 0.03);
+}
+function playAlarmBeep(freq = 2400, dur = 0.13, vol = 0.14) {
+  buzzerVisualTimer = Math.max(buzzerVisualTimer, dur + 0.08);
+  if (!ensureAudio()) return; const now = audioCtx.currentTime, o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = 'square'; o.frequency.setValueAtTime(freq, now);
+  g.gain.setValueAtTime(vol, now); g.gain.setValueAtTime(vol, now + Math.max(0.01, dur - 0.015)); g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+  o.connect(g); g.connect(masterGain); o.start(now); o.stop(now + dur + 0.01);
+}
+function testBuzzer() { ensureAudio(); playAlarmBeep(2400, 0.14, 0.15); }
+function updateContinuousAudio() {
+  if (!audioCtx || !masterGain) return;
+  const now = audioCtx.currentTime, active = simState === 'RUNNING' && soundEnabled;
+  masterGain.gain.setTargetAtTime(soundEnabled ? masterVol : 0, now, 0.04);
+  blowerGain.gain.setTargetAtTime(active ? (0.012 + uEff * 0.065) : 0.0001, now, 0.06);
+  blowerOsc.frequency.setTargetAtTime(95 + uEff * 210, now, 0.06);
+  const bm = Math.min(1, Math.abs(qPatient) / 30);
+  airNoiseGain.gain.setTargetAtTime(active ? (0.012 + uEff * 0.024 + bm * 0.055) : 0.0001, now, 0.05);
+  airNoiseFilter.frequency.setTargetAtTime(qPatient >= 0 ? (420 + bm * 280) : (320 + bm * 160), now, 0.05);
+  leakHissGain.gain.setTargetAtTime(active ? Math.min(0.14, Math.max(0, qLeak - 35) / 60 * 0.12) : 0.0001, now, 0.05);
+}
+
+function randn() { return Math.sqrt(-2 * Math.log(Math.max(1e-7, Math.random()))) * Math.cos(2 * Math.PI * Math.random()); }
+function seedLeakFilter(v) { leakRing.fill(v); leakSum = v * LEAK_WIN; leakIdx = 0; qLeakEst = v; }
+
+function runAutoDemoScheduler() {
+  if (!autoDemo) return;
+  demoElapsed += DT_FAST; const t = demoElapsed % 42;
+  if (t < 7) { if (scenario !== 'normal') applyScenarioInternal('normal'); }
+  else if (t < 21) { if (scenario !== 'hypoxia') { applyScenarioInternal('hypoxia'); lungSpo2 = 86.0; spo2AlarmActive = true; alarmSilenced = false; } }
+  else if (t < 33) { if (scenario !== 'apnea') applyScenarioInternal('apnea'); }
+  else { if (scenario !== 'slip') applyScenarioInternal('slip'); }
+}
+
+function stepFast100Hz() {
+  simTime += DT_FAST; fastTicks++;
+  if (buzzerVisualTimer > 0) buzzerVisualTimer = Math.max(0, buzzerVisualTimer - DT_FAST);
+  runAutoDemoScheduler();
+
+  const bp = 60.0 / patientRR; breathPhase = (breathPhase + DT_FAST / bp) % 1.0;
+  const tiF = 0.40, qPI = (patientVT * Math.PI / (2 * bp * tiF)) * 0.06, qPE = (patientVT * Math.PI / (2 * bp * (1 - tiF))) * 0.06;
+  let amp = 1.0;
+  if (scenario === 'hypopnea') amp = (pMask >= 13.0) ? 0.85 : 0.48;
+  else if (scenario === 'apnea') amp = (autoMode && pMask >= 15.0) ? 0.78 : 0.04;
+  qPatient = breathPhase < tiF ? amp * qPI * Math.sin(Math.PI * (breathPhase / tiF)) : -amp * qPE * Math.sin(Math.PI * ((breathPhase - tiF) / (1 - tiF)));
+
+  if (scenario === 'disconnect') lungSpo2 = Math.max(78, lungSpo2 - 0.35 * DT_FAST);
+  else if (scenario === 'apnea' && amp < 0.2) lungSpo2 = Math.max(80, lungSpo2 - 0.65 * DT_FAST);
+  else if (autoMode && pMask >= 11.5 && lungSpo2 < 97.5) lungSpo2 = Math.min(98.0, lungSpo2 + (0.55 + Math.max(0, (pMask - 11.5) * 0.22)) * DT_FAST);
+  else if (!autoMode && pMask >= 13.5 && lungSpo2 < 97.0) lungSpo2 = Math.min(97.5, lungSpo2 + 0.85 * DT_FAST);
+  else if (scenario === 'normal' && pMask >= 8.0 && lungSpo2 < 97.0 && !spo2AlarmActive) lungSpo2 = Math.min(97.0, lungSpo2 + 0.25 * DT_FAST);
+  heartRate = Math.round(70 + Math.max(0, (95 - lungSpo2) * 2.2) + Math.sin(simTime * 0.8) * 1.5);
+
+  if (lungSpo2 < 92.0) spo2AlarmActive = true;
+  else if (lungSpo2 >= 94.5) { spo2AlarmActive = false; if (scenario === 'hypoxia' && !autoDemo) { scenario = 'normal'; highlightScenarioBtn('normal'); } }
+
+  if (autoMode && eventFlag !== 'OVER_PRESSURE' && eventFlag !== 'CIRCUIT_DISCONNECT') {
+    if (lungSpo2 < 94.0 && (simTime - lastTitrationTime >= 1.1)) {
+      lastTitrationTime = simTime; targetP = Math.min(20.0, +(targetP + (lungSpo2 < 88.0 ? 1.0 : 0.5)).toFixed(1));
+    } else if (lungSpo2 >= 96.5 && targetP > 10.0 && scenario === 'normal' && (simTime - lastTitrationTime >= 3.0)) {
+      lastTitrationTime = simTime; targetP = Math.max(10.0, +(targetP - 0.5).toFixed(1));
+    }
+  }
+
+  const drv = (scenario === 'overpressure' && eventFlag !== 'OVER_PRESSURE') ? 0.98 : uPwm;
+  uEff = Math.max(0, Math.min(1, uEff + ((drv - uEff) / TAU_BLOWER) * DT_FAST));
+  qBlower = Math.max(0, (P_MAX_BLOWER * uEff - pMask) / R_BLOWER);
+  const cLeak = scenario === 'slip' ? C_LEAK_BASE + 12.5 : scenario === 'disconnect' ? 68.0 : C_LEAK_BASE;
+  qLeak = cLeak * Math.sqrt(Math.max(0, pMask));
+  pMask = Math.max(0, Math.min(30, pMask + ((qBlower - qLeak - qPatient) / (60.0 * C_CIRCUIT)) * DT_FAST));
+  qTotal = qLeak + qPatient;
+  deltaPVenturi = Math.max(-500, Math.min(500, K_VENTURI * qTotal * Math.abs(qTotal)));
+  sensorDrift = Math.max(-0.06, Math.min(0.06, sensorDrift + randn() * 0.0004));
+  pMeas = Math.round(Math.max(0, pMask + sensorDrift + randn() * 0.035) * 160) / 160;
+  const dpStep = 1000 / 4096;
+  deltaPMeas = Math.round((deltaPVenturi + randn() * 0.45) / dpStep) * dpStep;
+  qTotalMeas = Math.sign(deltaPMeas) * Math.sqrt(Math.abs(deltaPMeas) / K_VENTURI);
+
+  leakSum -= leakRing[leakIdx]; leakRing[leakIdx] = qTotalMeas; leakSum += qTotalMeas; leakIdx = (leakIdx + 1) % LEAK_WIN;
+  qLeakEst = leakSum / LEAK_WIN; qPatEst = qTotalMeas - qLeakEst;
+
+  if (!inInspiration && qPatEst > 1.8) { inInspiration = true; inspVolAcc = 0; }
+  else if (inInspiration) {
+    if (qPatEst > 0) inspVolAcc += (qPatEst * 1000 / 60) * DT_FAST;
+    if (qPatEst < -1.8) {
+      inInspiration = false; const per = simTime - lastZeroCrossTime;
+      if (per > 1.2 && per < 12.0) estRR = estRR * 0.65 + (60.0 / per) * 0.35;
+      lastZeroCrossTime = simTime; if (inspVolAcc > 40) estVT = Math.round(estVT * 0.5 + inspVolAcc * 0.5);
+    }
+  }
+
+  const refP = Math.max(18, qPI);
+  if ((scenario === 'apnea' && amp < 0.2) || (Math.abs(qPatEst) < 0.12 * refP && (simTime - lastZeroCrossTime > 3.5))) { flowDropTimer += DT_FAST; dropKind = 'APNEA'; }
+  else if (scenario === 'hypopnea' && amp < 0.6) { flowDropTimer += DT_FAST; dropKind = 'HYPOPNEA'; }
+  else { flowDropTimer = 0; dropKind = 'NONE'; eventCountedThisEpisode = false; }
+
+  disconnectTimer = (pMeas < 2.2 && targetP >= 4.0 && qTotalMeas > 60) ? disconnectTimer + DT_FAST : 0;
+  let nf = 'NORMAL';
+  if (pMeas > 22.0) nf = 'OVER_PRESSURE';
+  else if (disconnectTimer >= 2.0) nf = 'CIRCUIT_DISCONNECT';
+  else if (spo2AlarmActive) nf = autoMode ? 'LOW_SPO2_TITRATING' : 'LOW_SPO2_ALARM';
+  else if (dropKind === 'APNEA' && flowDropTimer >= 15.0) { nf = 'PROLONGED_APNEA'; if (!eventCountedThisEpisode) { apneaCount++; eventCountedThisEpisode = true; } }
+  else if (dropKind === 'APNEA' && flowDropTimer >= 10.0) { nf = 'APNEA'; if (!eventCountedThisEpisode) { apneaCount++; eventCountedThisEpisode = true; } }
+  else if (dropKind === 'HYPOPNEA' && flowDropTimer >= 10.0) { nf = 'HYPOPNEA'; if (!eventCountedThisEpisode) { hypopneaCount++; eventCountedThisEpisode = true; } }
+  else if (qLeakEst > 44.0) nf = 'MASK_SLIP';
+  eventFlag = nf;
+
+  if (eventFlag === 'OVER_PRESSURE') { uPwm = 0.0; pidIntegral = 0.0; pidErr = targetP - pMeas; }
+  else {
+    pidErr = targetP - pMeas;
+    const deriv = (pidErr - pidPrevErr) / DT_FAST; pidPrevErr = pidErr;
+    const unsat = (targetP / P_MAX_BLOWER) + 0.055 * pidErr + pidIntegral + 0.0018 * deriv;
+    const sat = Math.max(0, Math.min(1, unsat));
+    if ((unsat === sat) || (unsat > 1 && pidErr < 0) || (unsat < 0 && pidErr > 0)) pidIntegral = Math.max(-0.35, Math.min(0.45, pidIntegral + 0.16 * pidErr * DT_FAST));
+    uPwm = sat;
+  }
+
+  if (!alarmSilenced) {
+    if (eventFlag === 'OVER_PRESSURE' || eventFlag === 'CIRCUIT_DISCONNECT') {
+      if (simTime - lastAlarmSoundTime >= 0.70) { lastAlarmSoundTime = simTime; playAlarmBeep(2850, 0.11, 0.15); setTimeout(() => playAlarmBeep(2850, 0.11, 0.15), 150); }
+    } else if (spo2AlarmActive) {
+      if (simTime - lastAlarmSoundTime >= 0.65) { lastAlarmSoundTime = simTime; playAlarmBeep(2300, 0.18, 0.15); }
+    } else if (eventFlag === 'APNEA' || eventFlag === 'PROLONGED_APNEA') {
+      if (simTime - lastAlarmSoundTime >= 1.05) { lastAlarmSoundTime = simTime; playAlarmBeep(1950, 0.14, 0.13); }
+    }
+  }
+
+  impellerAngle = (impellerAngle + (180 + uEff * 1200) * DT_FAST) % 360;
+  dashOffset = (dashOffset - (8 + Math.max(0, qBlower) * 1.4) * DT_FAST) % 44;
+  if (fastTicks % 4 === 0) recordTelemetry25Hz();
+
+  const sec = Math.floor(simTime);
+  if (sec > lastSerialSec) {
+    lastSerialSec = sec;
+    const isErr = ['APNEA','PROLONGED_APNEA','OVER_PRESSURE','CIRCUIT_DISCONNECT','LOW_SPO2_ALARM','LOW_SPO2_TITRATING'].includes(eventFlag);
+    const isWarn = ['HYPOPNEA','MASK_SLIP'].includes(eventFlag);
+    serialPrint(`[${String(sec).padStart(4,'0')}s] Pset=${targetP.toFixed(1)} Pmask=${pMeas.toFixed(2)} Flow=${qPatEst >= 0 ? '+' : ''}${qPatEst.toFixed(1)} Leak=${qLeakEst.toFixed(1)} RR=${estRR.toFixed(1)} VT=${estVT} SpO2=${lungSpo2.toFixed(1)}% HR=${heartRate} PWM=${Math.round(uPwm*100)}% Mode=${autoMode ? 'AUTO' : 'MAN'} Event=${eventFlag}`, isErr ? 'ser-err' : isWarn ? 'ser-warn' : 'ser-ok');
+  }
+}
+
+const csvBody = document.getElementById('csvBody'), plotCtx = document.getElementById('plotCanvas').getContext('2d');
+function recordTelemetry25Hz() {
+  plotBuf.pSet.push(targetP); plotBuf.pMask.push(pMeas); plotBuf.qPat.push(qPatEst); plotBuf.spo2.push(lungSpo2); plotBuf.qLeak.push(qLeakEst); plotBuf.ev.push(eventFlag);
+  if (plotBuf.pSet.length > PLOT_LEN) { plotBuf.pSet.shift(); plotBuf.pMask.shift(); plotBuf.qPat.shift(); plotBuf.spo2.shift(); plotBuf.qLeak.shift(); plotBuf.ev.shift(); }
+  if (fastTicks % 20 === 0) {
+    csvRows.push(`${Math.round(simTime * 1000)},${targetP.toFixed(1)},${pMeas.toFixed(2)},${qPatEst.toFixed(2)},${qLeakEst.toFixed(2)},${estVT},${estRR.toFixed(1)},${lungSpo2.toFixed(1)},${autoMode ? 'AUTO' : 'MANUAL'},${eventFlag}`);
+    if (csvRows.length > 5000) csvRows.shift();
+    document.getElementById('csvCountTxt').textContent = `Rows: ${csvRows.length}`;
+    if (document.getElementById('winCsv').classList.contains('open')) { csvBody.textContent = CSV_HEADER + '\n' + csvRows.slice(-24).join('\n') + '\n'; csvBody.scrollTop = csvBody.scrollHeight; }
+  }
+}
+function drawPlotter() {
+  if (!document.getElementById('winPlot').classList.contains('open')) return;
+  const ctx = plotCtx, w = 560, h = 260; ctx.clearRect(0, 0, w, h);
+  ctx.strokeStyle = 'rgba(34,197,94,0.12)'; ctx.lineWidth = 1;
+  for (let x = 0; x <= w; x += 46.6) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+  for (let y = 0; y <= h; y += 32.5) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+  const n = plotBuf.pSet.length; if (n < 2) return;
+  const drawL = (arr, mapY, col, lw = 1.8, dash = false) => {
+    ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw; if (dash) ctx.setLineDash([5,4]);
+    ctx.beginPath(); for (let i = 0; i < n; i++) { const x = (i / PLOT_LEN) * w, y = mapY(arr[i]); i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
+    ctx.stroke(); ctx.restore();
+  };
+  drawL(plotBuf.pSet, v => 62 - (v / 24) * 54, '#94a3b8', 1.3, true);
+  drawL(plotBuf.pMask, v => 62 - (Math.min(24, v) / 24) * 54, '#38bdf8', 2.0);
+  drawL(plotBuf.qPat, v => 100 - (Math.max(-45, Math.min(45, v)) / 45) * 28, '#4ade80', 1.9);
+  drawL(plotBuf.spo2, v => 190 - ((Math.max(75, Math.min(100, v)) - 75) / 25) * 50, '#2dd4bf', 2.0);
+  drawL(plotBuf.qLeak, v => 254 - (Math.min(90, Math.max(0, v)) / 90) * 50, '#fbbf24', 1.8);
+}
+
+function updateHardwareVisuals() {
+  const stopped = simState === 'STOPPED';
+  const isAlarm = !stopped && ['APNEA','PROLONGED_APNEA','OVER_PRESSURE','CIRCUIT_DISCONNECT','LOW_SPO2_ALARM','LOW_SPO2_TITRATING'].includes(eventFlag);
+  const buzOn = !stopped && buzzerVisualTimer > 0;
+  document.getElementById('blowerImpeller').setAttribute('transform', `translate(88,78) rotate(${impellerAngle.toFixed(1)})`);
+  document.querySelectorAll('.air-flow-anim').forEach(p => p.setAttribute('stroke-dashoffset', dashOffset.toFixed(1)));
+  document.getElementById('leakPlume').setAttribute('opacity', stopped ? '0' : Math.min(1, 0.2 + qLeak / 65).toFixed(2));
+  const ls = stopped ? 1 : (0.93 + Math.max(-0.08, Math.min(0.14, qPatient / 155)));
+  document.getElementById('lungGraphic').setAttribute('transform', `translate(124,90) scale(${ls.toFixed(3)})`);
+  const lf = lungSpo2 < 92 ? 'url(#lungGradHypoxic)' : 'url(#lungGradHealthy)';
+  document.getElementById('lungL').setAttribute('fill', lf); document.getElementById('lungR').setAttribute('fill', lf);
+  document.getElementById('knob_pot_pset').setAttribute('transform', `translate(52,52) rotate(${(-135 + ((targetP - 4) / 16) * 270).toFixed(1)})`);
+  document.getElementById('knob_pot_spo2').setAttribute('transform', `translate(52,52) rotate(${(-135 + ((lungSpo2 - 75) / 25) * 270).toFixed(1)})`);
+  document.getElementById('swAutoBat').setAttribute('y2', autoMode ? '22' : '72');
+  document.getElementById('swMuteCap').setAttribute('fill', alarmSilenced ? '#f59e0b' : '#dc2626');
+  document.getElementById('ledAlmDome').setAttribute('fill', isAlarm ? '#ef4444' : '#7f1d1d');
+  document.getElementById('ledAlmHalo').setAttribute('fill', isAlarm ? 'rgba(239,68,68,0.65)' : 'rgba(239,68,68,0)');
+  document.getElementById('ledOkDome').setAttribute('fill', (!isAlarm && !stopped) ? '#22c55e' : '#14532d');
+  document.getElementById('ledOkHalo').setAttribute('fill', (!isAlarm && !stopped) ? 'rgba(34,197,94,0.55)' : 'rgba(34,197,94,0)');
+  document.getElementById('buzWave1').setAttribute('opacity', buzOn ? '0.95' : '0');
+  document.getElementById('buzWave2').setAttribute('opacity', buzOn ? '0.65' : '0');
+  const pulse = stopped ? 0.15 : (0.55 + 0.45 * Math.sin(simTime * (heartRate / 60) * Math.PI * 2));
+  document.getElementById('maxRedLed').setAttribute('opacity', pulse.toFixed(2));
+  document.getElementById('clipGlow').setAttribute('opacity', pulse.toFixed(2));
+  document.getElementById('espPwrLed').setAttribute('fill', stopped ? '#450a0a' : '#ef4444');
+  renderOledScreen();
+}
+
+function updateModeButtons() {
+  const b = document.getElementById('btnAutoMode');
+  b.textContent = autoMode ? 'Mode: AUTO-CPAP' : 'Mode: MANUAL';
+  b.className = 'tb-btn ' + (autoMode ? 'green-active' : 'warn-active');
+}
+function toggleAutoMode() { autoMode = !autoMode; playClick(autoMode ? 1150 : 800); updateModeButtons(); }
+function manualStepSetpoint(d) { autoMode = false; autoDemo = false; updateDemoBtn(); updateModeButtons(); targetP = Math.max(4, Math.min(20, +(targetP + d).toFixed(1))); playClick(d > 0 ? 1150 : 820); }
+function stepLungSpo2(d) { autoDemo = false; updateDemoBtn(); lungSpo2 = Math.max(75, Math.min(100, +(lungSpo2 + d).toFixed(1))); if (lungSpo2 < 92) { alarmSilenced = false; spo2AlarmActive = true; } playClick(d < 0 ? 720 : 1120); }
+function silenceAlarm() { alarmSilenced = !alarmSilenced; playClick(900); }
+function updateDemoBtn() { const b = document.getElementById('btnAutoDemo'); b.innerHTML = autoDemo ? '&#9209; Stop Demo' : '&#9654; Auto-Demo'; b.className = 'tb-btn ' + (autoDemo ? 'danger-active' : ''); }
+function toggleAutoDemo() { autoDemo = !autoDemo; if (autoDemo) { autoMode = true; alarmSilenced = false; demoElapsed = 0; updateModeButtons(); if (simState !== 'RUNNING') document.getElementById('btnPlay').click(); } playClick(1050); updateDemoBtn(); }
+function highlightScenarioBtn(sc) {
+  const m = { normal:'scNormal', hypoxia:'scHypoxia', hypopnea:'scHypopnea', apnea:'scApnea', slip:'scSlip', disconnect:'scDisconnect', overpressure:'scOverP' };
+  Object.values(m).forEach(id => document.getElementById(id).classList.remove('active','warn-active','danger-active'));
+  const elB = document.getElementById(m[sc]); if (!elB) return;
+  elB.classList.add(sc === 'normal' ? 'active' : (sc === 'hypopnea' || sc === 'slip') ? 'warn-active' : 'danger-active');
+}
+function applyScenarioInternal(sc) { scenario = sc; flowDropTimer = 0; eventCountedThisEpisode = false; if (sc === 'hypoxia') { lungSpo2 = 86.0; spo2AlarmActive = true; alarmSilenced = false; } else if (sc === 'normal') { lungSpo2 = Math.max(lungSpo2, 96.5); spo2AlarmActive = false; } highlightScenarioBtn(sc); }
+function setScenario(sc) { autoDemo = false; updateDemoBtn(); playClick(sc === 'normal' ? 1100 : 750); applyScenarioInternal(sc); }
+function clearCSV() { csvRows = []; csvBody.textContent = CSV_HEADER + '\n'; document.getElementById('csvCountTxt').textContent = 'Rows: 0'; }
+function downloadCSV() { const b = new Blob([CSV_HEADER + '\n' + csvRows.join('\n') + '\n'], { type: 'text/csv;charset=utf-8;' }); const u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = `smart_cpap_session_${Date.now()}.csv`; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(u); }
+
+function toggleWin(wId, bId) {
+  const open = document.getElementById(wId).classList.toggle('open');
+  document.getElementById(bId).classList.toggle('active', open);
+  if (open && wId === 'winCsv') csvBody.textContent = CSV_HEADER + '\n' + csvRows.slice(-24).join('\n') + '\n';
+}
+document.getElementById('btnTogglePlot').onclick = () => toggleWin('winPlot', 'btnTogglePlot');
+document.getElementById('btnToggleCsv').onclick  = () => toggleWin('winCsv', 'btnToggleCsv');
+document.getElementById('btnDockOled').onclick   = () => { const h = document.getElementById('oledDock').classList.toggle('hidden'); document.getElementById('btnDockOled').classList.toggle('active', !h); setTimeout(fitToScreen, 40); };
+document.getElementById('btnToggleSerial').onclick = () => toggleSerialCollapse();
+document.getElementById('btnSound').onclick = (e) => { soundEnabled = !soundEnabled; e.target.classList.toggle('active', soundEnabled); e.target.innerHTML = soundEnabled ? '&#128266; Sound: ON' : '&#128263; Sound: OFF'; if (soundEnabled) { ensureAudio(); playClick(1100); } updateContinuousAudio(); };
+document.getElementById('volSlider').oninput = (e) => { masterVol = Number(e.target.value) / 100; updateContinuousAudio(); };
+
+function makeDraggable(wId, hId) {
+  const w = document.getElementById(wId), h = document.getElementById(hId); let ox = 0, oy = 0, d = false;
+  h.addEventListener('mousedown', (e) => { d = true; const r = w.getBoundingClientRect(); ox = e.clientX - r.left; oy = e.clientY - r.top; w.style.right = 'auto'; w.style.bottom = 'auto'; w.style.left = r.left + 'px'; w.style.top = r.top + 'px'; });
+  window.addEventListener('mousemove', (e) => { if (!d) return; w.style.left = (e.clientX - ox) + 'px'; w.style.top = (e.clientY - oy) + 'px'; });
+  window.addEventListener('mouseup', () => { d = false; });
+}
+makeDraggable('winPlot', 'dragPlot'); makeDraggable('winCsv', 'dragCsv');
+
+function formatClock(sec) { return `${String(Math.floor(sec/3600)).padStart(2,'0')}:${String(Math.floor((sec%3600)/60)).padStart(2,'0')}:${String(Math.floor(sec%60)).padStart(2,'0')}.${String(Math.floor((sec%1)*1000)).padStart(3,'0')}`; }
+function setTransport(id) { ['btnPlay','btnPause','btnStop'].forEach(b => document.getElementById(b).classList.remove('active')); if (id) document.getElementById(id).classList.add('active'); }
+function resetSim() {
+  simTime = 0; fastTicks = 0; demoElapsed = 0; lastSerialSec = -1;
+  targetP = 10.0; lungSpo2 = 97.0; spo2AlarmActive = false; alarmSilenced = false;
+  pMask = 10.0; pMeas = 10.0; uPwm = 10 / P_MAX_BLOWER; uEff = uPwm; pidIntegral = 0; pidPrevErr = 0;
+  flowDropTimer = 0; disconnectTimer = 0; apneaCount = 0; hypopneaCount = 0; eventFlag = 'NORMAL';
+  seedLeakFilter(C_LEAK_BASE * Math.sqrt(targetP));
+  plotBuf.pSet=[]; plotBuf.pMask=[]; plotBuf.qPat=[]; plotBuf.spo2=[]; plotBuf.qLeak=[]; plotBuf.ev=[];
+  clearCSV(); applyScenarioInternal('normal'); updateModeButtons();
+}
+document.getElementById('btnPlay').onclick = () => { playClick(1100); if (simState === 'STOPPED') resetSim(); simState = 'RUNNING'; setTransport('btnPlay'); document.getElementById('simStatusTxt').style.color = '#15803d'; updateContinuousAudio(); };
+document.getElementById('btnPause').onclick = () => { if (simState === 'RUNNING') { playClick(750); simState = 'PAUSED'; setTransport('btnPause'); document.getElementById('simStatusTxt').textContent = `PAUSED: ${formatClock(simTime)}`; document.getElementById('simStatusTxt').style.color = '#b45309'; updateContinuousAudio(); } };
+document.getElementById('btnStep').onclick = () => { if (simState !== 'RUNNING') { playClick(950); simState = 'PAUSED'; setTransport('btnPause'); for (let i = 0; i < 10; i++) stepFast100Hz(); updateHardwareVisuals(); drawPlotter(); document.getElementById('simStatusTxt').textContent = `PAUSED: ${formatClock(simTime)}`; } };
+document.getElementById('btnStop').onclick = () => { playClick(600); simState = 'STOPPED'; autoDemo = false; updateDemoBtn(); setTransport('btnStop'); uPwm = 0; uEff = 0; buzzerVisualTimer = 0; document.getElementById('simStatusTxt').textContent = 'STOPPED'; document.getElementById('simStatusTxt').style.color = '#b91c1c'; updateHardwareVisuals(); updateContinuousAudio(); };
+
+buildAll();
+bindKnobInteractions();
+resetSim();
+runNetlistSelfTest();
+fitToScreen();
+window.addEventListener('resize', fitToScreen);
+
+let lastFrame = performance.now(), accum = 0;
+function mainLoop(now) {
+  const dt = Math.min(0.05, (now - lastFrame) / 1000); lastFrame = now;
+  if (simState === 'RUNNING') {
+    accum += dt; while (accum >= DT_FAST) { stepFast100Hz(); accum -= DT_FAST; }
+    document.getElementById('simStatusTxt').textContent = `ANIMATING: ${formatClock(simTime)}`;
+    updateHardwareVisuals(); drawPlotter(); updateContinuousAudio();
+  }
+  requestAnimationFrame(mainLoop);
+}
+requestAnimationFrame(mainLoop);
+</script>
+</body>
+</html>
+```[cite: 3]
